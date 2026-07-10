@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 100" width="280" height="100">
+  <defs>
+    <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#c9a84c;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#f5d78e;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#9a6f00;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="goldFill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#c9a84c;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#f0c040;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#9a6f00;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Gold circle border -->
+  <circle cx="50" cy="50" r="44" fill="none" stroke="url(#goldGradient)" stroke-width="2.5"/>
+
+  <!-- Letter N in gold -->
+  <text x="50" y="66" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="48" font-weight="700" fill="url(#goldFill)">N</text>
+
+  <!-- Company name: NIVEKS in white (for dark backgrounds) -->
+  <text x="108" y="44" font-family="'Poppins', 'Segoe UI', Arial, sans-serif" font-size="27" font-weight="800" fill="#ffffff" letter-spacing="3">NIVEKS</text>
+
+  <!-- Subtitle: TECHNOLOGIES in gold -->
+  <text x="110" y="68" font-family="'Poppins', 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="500" fill="#c9a84c" letter-spacing="4.5">TECHNOLOGIES</text>
+</svg>
