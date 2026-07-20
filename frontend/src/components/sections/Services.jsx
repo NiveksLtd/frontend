@@ -1,4 +1,4 @@
-import { Box, Container, Typography, Button, Grid, Card } from "@mui/material";
+import { Box, Container, Typography, Button, Card } from "@mui/material";
 import {
   Terminal as TerminalIcon,
   FolderShared as FolderIcon,
@@ -26,82 +26,158 @@ export default function Services({ onNavigate }) {
   };
 
   return (
-    <Box className="w-full bg-white text-[#0b132b]">
+    <Box sx={{ width: "100%", bgcolor: "#ffffff", color: "#0b132b" }}>
       {/* ═══ PAGE HEADER ═══ */}
-      <Box className="pt-14 pb-12 border-b border-slate-100">
-        <Container maxWidth="lg" className="px-4">
-          <span className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#0077b6]">
+      <Box sx={{ pt: { xs: 8, md: 10 }, pb: { xs: 6, md: 8 }, borderBottom: "1px solid #f1f5f9" }}>
+        <Container maxWidth="lg">
+          <Typography
+            sx={{
+              fontSize: "0.65rem",
+              fontWeight: 800,
+              letterSpacing: "0.2em",
+              textTransform: "uppercase",
+              color: "#0077b6",
+              mb: 1,
+            }}
+          >
             OUR WORK
-          </span>
+          </Typography>
           <Typography
             variant="h1"
-            className="text-3xl md:text-4xl font-extrabold text-[#0b132b] leading-tight mt-3 mb-4 max-w-xl"
-            sx={{ fontFamily: "'Poppins', sans-serif" }}
+            sx={{
+              fontFamily: "'Poppins', sans-serif",
+              fontSize: { xs: "1.75rem", md: "2.25rem" },
+              fontWeight: 800,
+              color: "#0b132b",
+              lineHeight: 1.2,
+              mb: 2,
+              maxWidth: 600,
+            }}
           >
             Innovative Solutions for a Digital Era
           </Typography>
-          <Typography variant="body2" className="text-sm text-slate-400 max-w-xl leading-relaxed">
+          <Typography variant="body2" sx={{ color: "#64748b", fontSize: "0.9rem", maxWidth: 580, lineHeight: 1.7 }}>
             We bridge the gap between complex technological challenges and streamlined business operations with our expert-led services.
           </Typography>
         </Container>
       </Box>
 
-      {/* ═══ 6-SERVICE CARDS GRID (3 columns) ═══ */}
-      <Box className="py-14">
-        <Container maxWidth="lg" className="px-4">
-          <Grid container spacing={4}>
+      {/* ═══ 6-SERVICE CARDS GRID ═══ */}
+      <Box sx={{ py: { xs: 8, md: 10 } }}>
+        <Container maxWidth="lg">
+          <Box
+            sx={{
+              display: "grid",
+              gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)", lg: "repeat(3, 1fr)" },
+              gap: 4,
+            }}
+          >
             {services.map((svc) => (
-              <Grid item xs={12} sm={6} lg={4} key={svc.id} className="flex">
-                <Card className="border border-slate-100 hover:border-[#0077b6]/15 hover:shadow-xl transition-all shadow-none p-8 flex flex-col w-full rounded-lg" style={{ minHeight: 260 }}>
-                  {/* Icon */}
-                  <Box className="w-10 h-10 bg-[#f0f8ff] rounded-md flex items-center justify-center mb-5">
-                    {serviceIcons[svc.iconId]}
-                  </Box>
+              <Card
+                key={svc.id}
+                variant="outlined"
+                sx={{
+                  borderColor: "#f1f5f9",
+                  borderRadius: "12px",
+                  p: 4,
+                  display: "flex",
+                  flexDirection: "column",
+                  minHeight: 260,
+                  transition: "all 0.25s ease",
+                  "&:hover": {
+                    borderColor: "rgba(0, 119, 182, 0.25)",
+                    boxShadow: "0 12px 28px rgba(0, 119, 182, 0.08)",
+                    transform: "translateY(-2px)",
+                  },
+                }}
+              >
+                {/* Icon */}
+                <Box
+                  sx={{
+                    width: 44,
+                    height: 44,
+                    bgcolor: "#f0f8ff",
+                    borderRadius: "8px",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    mb: 2.5,
+                  }}
+                >
+                  {serviceIcons[svc.iconId]}
+                </Box>
 
-                  {/* Title */}
-                  <Typography variant="h6" className="font-extrabold text-[#0b132b] text-base mb-2 leading-snug">
-                    {svc.title}
-                  </Typography>
+                {/* Title */}
+                <Typography variant="h6" sx={{ fontWeight: 800, color: "#0b132b", fontSize: "1.05rem", mb: 1, lineHeight: 1.35 }}>
+                  {svc.title}
+                </Typography>
 
-                  {/* Description */}
-                  <Typography variant="body2" className="text-slate-500 text-xs leading-relaxed flex-grow">
-                    {svc.description}
-                  </Typography>
+                {/* Description */}
+                <Typography variant="body2" sx={{ color: "#64748b", fontSize: "0.825rem", lineHeight: 1.65, flexGrow: 1 }}>
+                  {svc.description}
+                </Typography>
 
-                  {/* Bottom link */}
-                  <Box className="mt-6 pt-3 border-t border-slate-50">
-                    <button
-                      onClick={(e) => handleNav(e, svc.targetPage)}
-                      className="text-[#0077b6] hover:text-[#00b4d8] text-xs font-bold flex items-center gap-1 transition-colors bg-transparent border-none cursor-pointer p-0"
-                    >
-                      {svc.linkLabel} <ArrowForwardIcon sx={{ fontSize: 12 }} />
-                    </button>
-                  </Box>
-                </Card>
-              </Grid>
+                {/* Bottom link button */}
+                <Box sx={{ mt: 3, pt: 2, borderTop: "1px solid #f8fafc" }}>
+                  <Button
+                    onClick={(e) => handleNav(e, svc.targetPage)}
+                    endIcon={<ArrowForwardIcon sx={{ fontSize: 13 }} />}
+                    sx={{
+                      color: "#0077b6",
+                      "&:hover": { color: "#00b4d8", backgroundColor: "transparent" },
+                      fontSize: "0.8rem",
+                      fontWeight: 700,
+                      textTransform: "none",
+                      p: 0,
+                    }}
+                  >
+                    {svc.linkLabel}
+                  </Button>
+                </Box>
+              </Card>
             ))}
-          </Grid>
+          </Box>
         </Container>
       </Box>
 
-      {/* ═══ DARK CTA BANNER ═══ */}
-      <Box className="bg-[#050a18] text-white py-16 mt-4">
-        <Container maxWidth="lg" className="px-4">
-          <Grid container spacing={4} className="items-center justify-between">
-            <Grid item xs={12} md={7} className="flex flex-col gap-2">
-              <Typography variant="h4" className="font-bold text-xl md:text-2xl text-white leading-snug max-w-lg">
+      {/* ═══ DARK CTA BANNER (Side-by-side flex layout) ═══ */}
+      <Box sx={{ bgcolor: "#050a18", color: "#ffffff", py: 8, mt: 2 }}>
+        <Container maxWidth="lg">
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: { xs: "column", md: "row" },
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 4,
+            }}
+          >
+            <Box sx={{ flex: { md: "0 0 60%" }, width: "100%", display: "flex", flexDirection: "column", gap: 1 }}>
+              <Typography variant="h4" sx={{ fontWeight: 800, fontSize: { xs: "1.25rem", md: "1.6rem" }, color: "#ffffff", lineHeight: 1.3, maxWidth: 520 }}>
                 Ready to transform your technical infrastructure?
               </Typography>
-              <Typography variant="body2" className="text-white/50 text-xs md:text-sm leading-relaxed max-w-md">
+              <Typography variant="body2" sx={{ color: "rgba(255, 255, 255, 0.55)", fontSize: "0.85rem", lineHeight: 1.6, maxWidth: 460 }}>
                 Join hundreds of forward-thinking enterprises that trust Niveks Technologies for their mission-critical digital systems.
               </Typography>
-            </Grid>
+            </Box>
 
-            <Grid item xs={12} md={5} className="flex flex-wrap gap-3 justify-start md:justify-end">
+            <Box sx={{ flex: { md: "0 0 35%" }, width: "100%", display: "flex", gap: 2, flexWrap: "wrap", justifyContent: { xs: "flex-start", md: "flex-end" } }}>
               <Button
                 variant="contained"
                 onClick={(e) => handleNav(e, "#contact")}
-                className="bg-[#0077b6] hover:bg-[#00b4d8] text-white text-xs font-bold px-5 py-2.5 normal-case rounded shadow-lg transition-all whitespace-nowrap"
+                sx={{
+                  backgroundColor: "#0077b6",
+                  "&:hover": { backgroundColor: "#00b4d8" },
+                  color: "#ffffff",
+                  fontSize: "0.85rem",
+                  fontWeight: 700,
+                  px: 3,
+                  py: 1.2,
+                  borderRadius: "6px",
+                  boxShadow: "0 4px 14px rgba(0,119,182,0.3)",
+                  textTransform: "none",
+                  whiteSpace: "nowrap",
+                }}
               >
                 Start Your Project
               </Button>
@@ -110,21 +186,21 @@ export default function Services({ onNavigate }) {
                 onClick={(e) => handleNav(e, "#contact")}
                 sx={{
                   borderColor: "rgba(255,255,255,0.2)",
-                  color: "#fff",
+                  color: "#ffffff",
                   fontWeight: 700,
                   px: 2.5,
-                  py: 1,
-                  borderRadius: "4px",
-                  fontSize: "0.75rem",
+                  py: 1.2,
+                  borderRadius: "6px",
+                  fontSize: "0.85rem",
                   textTransform: "none",
                   whiteSpace: "nowrap",
-                  "&:hover": { borderColor: "#fff", backgroundColor: "rgba(255,255,255,0.06)" },
+                  "&:hover": { borderColor: "#ffffff", backgroundColor: "rgba(255,255,255,0.06)" },
                 }}
               >
                 Download Brochure
               </Button>
-            </Grid>
-          </Grid>
+            </Box>
+          </Box>
         </Container>
       </Box>
     </Box>

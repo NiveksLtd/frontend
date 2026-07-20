@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Box, Container, Typography, Grid, Card, Button } from "@mui/material";
+import { Box, Container, Typography, Card, Button } from "@mui/material";
 import {
   Gavel as GavelIcon,
   Commute as CommuteIcon,
@@ -8,227 +8,303 @@ import {
   AccountBalance as AccountBalanceIcon,
   FormatQuote as QuoteIcon,
 } from "@mui/icons-material";
-import { clients, testimonials, whyChoose } from "../../data/company";
+import { clients, testimonials, actualProjects } from "../../data/company";
 
-// Filter category tabs matching the design reference
-const filterTabs = ["All Projects", "Software Development", "Cloud Infrastructure", "Tech Consulting", "Cybersecurity"];
-
-// Simulated portfolio projects
-const portfolioProjects = [
-  {
-    id: 1,
-    category: "SOFTWARE DEVELOPMENT",
-    client: "Global Logistics Inc",
-    title: "Nexus AI Logistics Engine",
-    description: "Autonomous route optimization platform reducing carbon emissions and fuel...",
-    image: "https://images.unsplash.com/photo-1484557052118-f32bd25b45b5?w=600&q=80",
-    tag: "Global Logistics",
-  },
-  {
-    id: 2,
-    category: "INFRASTRUCTURE",
-    client: "FinTrust Bank",
-    title: "Hybrid-Cloud Migration Protocol",
-    description: "Complete transformation of legacy banking systems to a secure, distributed...",
-    image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&q=80",
-    tag: "FinTrust Bank",
-  },
-  {
-    id: 3,
-    category: "SECURITY",
-    client: "HealthCore Systems",
-    title: "Zero-Trust Network Protocol",
-    description: "Implementing comprehensive data protection and identity verification for...",
-    image: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=600&q=80",
-    tag: "HealthCore Systems",
-  },
-  {
-    id: 4,
-    category: "SOFTWARE DEVELOPMENT",
-    client: "RetailFlow",
-    title: "OmniChannel POS 2.0",
-    description: "A unified commerce platform bridging brick-and-mortar stores with global e...",
-    image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&q=80",
-    tag: "RetailFlow",
-  },
-  {
-    id: 5,
-    category: "TECH CONSULTING",
-    client: "EduStart",
-    title: "EdTech Roadmap Strategy",
-    description: "Designing a 5-year technological growth plan to support millions of remote learners...",
-    image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&q=80",
-    tag: "EduStart",
-  },
-  {
-    id: 6,
-    category: "INFRASTRUCTURE",
-    client: "TerraNet",
-    title: "5G Edge Compute Core",
-    description: "Building low-latency processing nodes at the edge of the network for real-time mob...",
-    image: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=600&q=80",
-    tag: "TerraNet",
-  },
-];
+const filterTabs = ["All Projects", "CCTV & Security", "Digitization & ICT", "Equipment Supply", "IT Support"];
 
 const clientIcons = {
-  legal: <GavelIcon sx={{ fontSize: 28, color: "#0077b6" }} />,
-  roads: <CommuteIcon sx={{ fontSize: 28, color: "#0077b6" }} />,
   school: <SchoolIcon sx={{ fontSize: 28, color: "#0077b6" }} />,
+  legal: <GavelIcon sx={{ fontSize: 28, color: "#0077b6" }} />,
   engineering: <EngineeringIcon sx={{ fontSize: 28, color: "#0077b6" }} />,
+  roads: <CommuteIcon sx={{ fontSize: 28, color: "#0077b6" }} />,
   finance: <AccountBalanceIcon sx={{ fontSize: 28, color: "#0077b6" }} />,
 };
 
 export default function Clients({ onNavigate }) {
   const [activeTab, setActiveTab] = useState("All Projects");
-  const [activeTestimonial, setActiveTestimonial] = useState(0);
+
+  const filteredProjects = actualProjects.filter((p) => {
+    if (activeTab === "All Projects") return true;
+    if (activeTab === "CCTV & Security" && p.category.includes("CCTV")) return true;
+    if (activeTab === "Digitization & ICT" && p.category.includes("DIGITIZATION")) return true;
+    if (activeTab === "Equipment Supply" && p.category.includes("EQUIPMENT")) return true;
+    if (activeTab === "IT Support" && p.category.includes("IT SUPPORT")) return true;
+    return true;
+  });
 
   return (
-    <Box className="w-full bg-white text-[#0b132b]">
+    <Box sx={{ width: "100%", bgcolor: "#ffffff", color: "#0b132b" }}>
       {/* ═══ PAGE HEADER ═══ */}
-      <Box className="pt-14 pb-12 border-b border-slate-100">
-        <Container maxWidth="lg" className="px-4">
-          <span className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#0077b6]">
-            OUR WORK
-          </span>
+      <Box sx={{ pt: { xs: 8, md: 10 }, pb: { xs: 6, md: 8 }, borderBottom: "1px solid #f1f5f9" }}>
+        <Container maxWidth="lg">
+          <Typography
+            sx={{
+              fontSize: "0.65rem",
+              fontWeight: 800,
+              letterSpacing: "0.2em",
+              textTransform: "uppercase",
+              color: "#0077b6",
+              mb: 1,
+            }}
+          >
+            OUR WORK & CLIENTS
+          </Typography>
           <Typography
             variant="h1"
-            className="text-3xl md:text-4xl font-extrabold text-[#0b132b] leading-tight mt-3 mb-3 max-w-xl"
-            sx={{ fontFamily: "'Poppins', sans-serif" }}
+            sx={{
+              fontFamily: "'Poppins', sans-serif",
+              fontSize: { xs: "1.75rem", md: "2.25rem" },
+              fontWeight: 800,
+              color: "#0b132b",
+              lineHeight: 1.2,
+              mb: 2,
+              maxWidth: 600,
+            }}
           >
-            Engineering solutions for tomorrow's challenges.
+            Engineering solutions for our valued clients.
           </Typography>
-          <Typography variant="body2" className="text-sm text-slate-400 max-w-lg leading-relaxed">
-            A showcase of our most complex software engineering, infrastructure transformations, and digital innovations.
+          <Typography variant="body2" sx={{ color: "#64748b", fontSize: "0.9rem", maxWidth: 540, lineHeight: 1.7 }}>
+            A showcase of actual projects successfully delivered across public institutions, legal practices, utility firms, and enterprise clients.
           </Typography>
         </Container>
       </Box>
 
       {/* ═══ FILTER TABS ═══ */}
-      <Box className="py-4 border-b border-slate-100 sticky top-0 bg-white z-10">
-        <Container maxWidth="lg" className="px-4">
-          <Box className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
-            {filterTabs.map((tab) => (
-              <button
-                key={tab}
-                onClick={() => setActiveTab(tab)}
-                className={`px-3.5 py-1.5 rounded text-xs font-bold whitespace-nowrap border transition-all cursor-pointer ${
-                  activeTab === tab
-                    ? "bg-[#0b132b] text-white border-[#0b132b]"
-                    : "bg-white text-slate-600 border-slate-200 hover:border-[#0077b6] hover:text-[#0077b6]"
-                }`}
-              >
-                {tab}
-              </button>
-            ))}
+      <Box sx={{ py: 2, borderBottom: "1px solid #f1f5f9", position: "sticky", top: 0, bgcolor: "#ffffff", zIndex: 10 }}>
+        <Container maxWidth="lg">
+          <Box sx={{ display: "flex", gap: 1.5, overflowX: "auto", pb: 0.5, className: "no-scrollbar" }}>
+            {filterTabs.map((tab) => {
+              const isActive = activeTab === tab;
+              return (
+                <Button
+                  key={tab}
+                  onClick={() => setActiveTab(tab)}
+                  size="small"
+                  sx={{
+                    px: 2,
+                    py: 0.75,
+                    borderRadius: "6px",
+                    fontSize: "0.75rem",
+                    fontWeight: 700,
+                    whiteSpace: "nowrap",
+                    textTransform: "none",
+                    bgcolor: isActive ? "#0b132b" : "#ffffff",
+                    color: isActive ? "#ffffff" : "#475569",
+                    border: "1px solid",
+                    borderColor: isActive ? "#0b132b" : "#e2e8f0",
+                    "&:hover": {
+                      bgcolor: isActive ? "#0b132b" : "rgba(0, 119, 182, 0.05)",
+                      borderColor: isActive ? "#0b132b" : "#0077b6",
+                      color: isActive ? "#ffffff" : "#0077b6",
+                    },
+                  }}
+                >
+                  {tab}
+                </Button>
+              );
+            })}
           </Box>
         </Container>
       </Box>
 
-      {/* ═══ PORTFOLIO PROJECTS GRID ═══ */}
-      <Box className="py-12">
-        <Container maxWidth="lg" className="px-4">
-          <Grid container spacing={3}>
-            {portfolioProjects.map((project) => (
-              <Grid item xs={12} md={4} key={project.id} className="flex">
-                <Card className="bg-white border border-slate-100 hover:shadow-xl hover:-translate-y-0.5 transition-all shadow-sm flex flex-col overflow-hidden rounded-xl w-full">
-                  {/* Project image */}
-                  <Box className="h-44 overflow-hidden relative">
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      className="w-full h-full object-cover transition-transform hover:scale-105"
-                    />
-                    {/* Category badge overlay */}
-                    <Box className="absolute top-0 left-0 right-0 flex justify-between items-start p-3">
-                      <span className="text-[8px] font-extrabold uppercase tracking-wider bg-white/90 backdrop-blur text-[#0077b6] px-2 py-1 rounded">
-                        {project.category}
-                      </span>
-                      <span className="text-[8px] font-bold bg-[#0b132b]/80 text-white/80 px-2 py-1 rounded">
-                        {project.tag}
-                      </span>
+      {/* ═══ PORTFOLIO PROJECTS GRID (Actual projects) ═══ */}
+      <Box sx={{ py: { xs: 6, md: 8 } }}>
+        <Container maxWidth="lg">
+          <Box
+            sx={{
+              display: "grid",
+              gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)", md: "repeat(3, 1fr)" },
+              gap: 3,
+            }}
+          >
+            {filteredProjects.map((project) => (
+              <Card
+                key={project.id}
+                variant="outlined"
+                sx={{
+                  bgcolor: "#ffffff",
+                  borderColor: "#f1f5f9",
+                  borderRadius: "12px",
+                  display: "flex",
+                  flexDirection: "column",
+                  overflow: "hidden",
+                  transition: "all 0.25s ease",
+                  "&:hover": {
+                    boxShadow: "0 16px 32px rgba(11, 19, 43, 0.08)",
+                    transform: "translateY(-3px)",
+                  },
+                }}
+              >
+                {/* Project image */}
+                <Box sx={{ height: 180, overflow: "hidden", position: "relative" }}>
+                  <Box
+                    component="img"
+                    src={project.image}
+                    alt={project.title}
+                    sx={{
+                      width: "100%",
+                      height: "100%",
+                      objectFit: "cover",
+                      transition: "transform 0.3s ease",
+                      "&:hover": { transform: "scale(1.05)" },
+                    }}
+                  />
+                  {/* Category badge overlay */}
+                  <Box sx={{ position: "absolute", top: 12, left: 12, right: 12, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                    <Box
+                      sx={{
+                        fontSize: "0.6rem",
+                        fontWeight: 800,
+                        letterSpacing: "0.08em",
+                        textTransform: "uppercase",
+                        bgcolor: "rgba(255, 255, 255, 0.92)",
+                        backdropFilter: "blur(4px)",
+                        color: "#0077b6",
+                        px: 1.25,
+                        py: 0.5,
+                        borderRadius: "4px",
+                      }}
+                    >
+                      {project.category}
                     </Box>
                   </Box>
+                </Box>
 
-                  {/* Content */}
-                  <Box className="p-5 flex flex-col gap-2 flex-grow">
-                    <Typography variant="h6" className="font-extrabold text-[#0b132b] text-sm leading-snug">
-                      {project.title}
-                    </Typography>
-                    <Typography variant="body2" className="text-slate-500 text-xs leading-relaxed">
-                      {project.description}
-                    </Typography>
-                  </Box>
-                </Card>
-              </Grid>
+                {/* Content */}
+                <Box sx={{ p: 3, display: "flex", flexDirection: "column", gap: 1, flexGrow: 1 }}>
+                  <Typography variant="caption" sx={{ color: "#0077b6", fontWeight: 800, fontSize: "0.75rem", textTransform: "uppercase" }}>
+                    Client: {project.client}
+                  </Typography>
+                  <Typography variant="h6" sx={{ fontWeight: 800, color: "#0b132b", fontSize: "0.95rem", lineHeight: 1.35 }}>
+                    {project.title}
+                  </Typography>
+                  <Typography variant="body2" sx={{ color: "#64748b", fontSize: "0.8rem", lineHeight: 1.6 }}>
+                    {project.description}
+                  </Typography>
+                </Box>
+              </Card>
             ))}
-          </Grid>
+          </Box>
         </Container>
       </Box>
 
-      {/* ═══ PARTNER CLIENTS ═══ */}
-      <Box className="py-12 bg-[#f8f9fa] border-t border-slate-100">
-        <Container maxWidth="lg" className="px-4">
-          <Box className="text-center mb-8">
-            <Typography variant="h3" className="text-xl font-extrabold text-[#0b132b] mb-1">
-              Trusted By Leading Organizations
+      {/* ═══ CLIENTS SERVED (5 Key Clients) ═══ */}
+      <Box sx={{ py: { xs: 6, md: 8 }, bgcolor: "#f8f9fa", borderTop: "1px solid #f1f5f9" }}>
+        <Container maxWidth="lg">
+          <Box sx={{ textAlign: "center", mb: 5 }}>
+            <Typography variant="h3" sx={{ fontSize: { xs: "1.25rem", md: "1.5rem" }, fontWeight: 800, color: "#0b132b", mb: 0.75 }}>
+              Key Clients Served
             </Typography>
-            <Typography variant="body2" className="text-xs text-slate-400">
-              Public agencies, institutions, and private firms that trust Niveks Technologies.
+            <Typography variant="body2" sx={{ color: "#94a3b8", fontSize: "0.8rem" }}>
+              Public institutions, legal practices, and private firms that rely on Niveks Technologies.
             </Typography>
           </Box>
-          <Grid container spacing={2} justifyContent="center">
+          <Box
+            sx={{
+              display: "grid",
+              gridTemplateColumns: { xs: "repeat(2, 1fr)", sm: "repeat(3, 1fr)", md: "repeat(5, 1fr)" },
+              gap: 2.5,
+            }}
+          >
             {clients.map((client, index) => (
-              <Grid item xs={6} sm={4} md={2.4} key={index} className="flex">
-                <Card className="bg-white border border-slate-100 hover:border-[#0077b6]/20 hover:shadow-md transition-all shadow-none p-4 flex flex-col items-center text-center gap-2.5 w-full rounded-lg">
-                  {clientIcons[client.iconId]}
-                  <Typography variant="caption" className="font-extrabold text-[#0b132b] text-[10px] leading-snug">
-                    {client.name}
-                  </Typography>
-                  <span className="text-[8px] font-bold text-slate-400 uppercase tracking-wide">
-                    {client.sector}
-                  </span>
-                </Card>
-              </Grid>
+              <Card
+                key={index}
+                variant="outlined"
+                sx={{
+                  bgcolor: "#ffffff",
+                  borderColor: "#f1f5f9",
+                  borderRadius: "12px",
+                  p: 2.5,
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "center",
+                  textAlign: "center",
+                  gap: 1.25,
+                  transition: "all 0.2s ease",
+                  "&:hover": {
+                    borderColor: "rgba(0, 119, 182, 0.2)",
+                    boxShadow: "0 6px 16px rgba(0, 119, 182, 0.06)",
+                  },
+                }}
+              >
+                {clientIcons[client.iconId]}
+                <Typography variant="caption" sx={{ fontWeight: 800, color: "#0b132b", fontSize: "0.75rem", lineHeight: 1.3 }}>
+                  {client.name}
+                </Typography>
+                <Typography sx={{ fontSize: "0.6rem", fontWeight: 700, color: "#94a3b8", textTransform: "uppercase", letterSpacing: "0.05em" }}>
+                  {client.sector}
+                </Typography>
+              </Card>
             ))}
-          </Grid>
+          </Box>
         </Container>
       </Box>
 
       {/* ═══ TESTIMONIALS ═══ */}
-      <Box className="py-12 bg-white border-t border-slate-100">
-        <Container maxWidth="lg" className="px-4">
-          <Box className="text-center mb-10">
-            <Typography variant="h3" className="text-xl font-extrabold text-[#0b132b]">
-              What our partners say
+      <Box sx={{ py: { xs: 6, md: 8 }, bgcolor: "#ffffff", borderTop: "1px solid #f1f5f9" }}>
+        <Container maxWidth="lg">
+          <Box sx={{ textAlign: "center", mb: 6 }}>
+            <Typography variant="h3" sx={{ fontSize: { xs: "1.25rem", md: "1.5rem" }, fontWeight: 800, color: "#0b132b" }}>
+              What our clients say
             </Typography>
           </Box>
 
-          <Grid container spacing={3}>
+          <Box
+            sx={{
+              display: "grid",
+              gridTemplateColumns: { xs: "1fr", md: "repeat(3, 1fr)" },
+              gap: 3,
+            }}
+          >
             {testimonials.map((t, index) => (
-              <Grid item xs={12} md={4} key={index} className="flex">
-                <Card className="bg-[#f8f9fa] border border-slate-100 p-6 flex flex-col gap-4 rounded-xl w-full">
-                  <QuoteIcon sx={{ fontSize: 28, color: "#0077b6", opacity: 0.4 }} />
-                  <Typography variant="body2" className="text-slate-600 text-xs md:text-sm leading-relaxed italic flex-grow">
-                    "{t.quote}"
-                  </Typography>
-                  <Box className="flex items-center gap-3 mt-auto pt-4 border-t border-slate-100">
-                    <Box className="w-9 h-9 bg-[#0077b6]/10 border border-[#0077b6]/20 rounded-full flex items-center justify-center text-sm font-extrabold text-[#0077b6] shrink-0">
-                      {t.author[0]}
-                    </Box>
-                    <Box>
-                      <Typography variant="subtitle2" className="font-extrabold text-[#0b132b] text-xs">
-                        {t.author}
-                      </Typography>
-                      <Typography variant="caption" className="text-slate-400 text-[10px]">
-                        {t.role}
-                      </Typography>
-                    </Box>
+              <Card
+                key={index}
+                variant="outlined"
+                sx={{
+                  bgcolor: "#f8f9fa",
+                  borderColor: "#f1f5f9",
+                  p: 3.5,
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: 2,
+                  borderRadius: "16px",
+                }}
+              >
+                <QuoteIcon sx={{ fontSize: 28, color: "#0077b6", opacity: 0.4 }} />
+                <Typography variant="body2" sx={{ color: "#475569", fontSize: "0.85rem", lineHeight: 1.7, fontStyle: "italic", flexGrow: 1 }}>
+                  "{t.quote}"
+                </Typography>
+                <Box sx={{ display: "flex", alignItems: "center", gap: 2, mt: "auto", pt: 2, borderTop: "1px solid #e2e8f0" }}>
+                  <Box
+                    sx={{
+                      width: 38,
+                      height: 38,
+                      bgcolor: "rgba(0, 119, 182, 0.1)",
+                      border: "1px solid rgba(0, 119, 182, 0.2)",
+                      borderRadius: "50%",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      fontSize: "0.875rem",
+                      fontWeight: 800,
+                      color: "#0077b6",
+                      flexShrink: 0,
+                    }}
+                  >
+                    {t.role[0]}
                   </Box>
-                </Card>
-              </Grid>
+                  <Box>
+                    <Typography variant="subtitle2" sx={{ fontWeight: 800, color: "#0b132b", fontSize: "0.85rem" }}>
+                      {t.role}
+                    </Typography>
+                    <Typography variant="caption" sx={{ color: "#94a3b8", fontSize: "0.7rem" }}>
+                      {t.author}
+                    </Typography>
+                  </Box>
+                </Box>
+              </Card>
             ))}
-          </Grid>
+          </Box>
         </Container>
       </Box>
     </Box>

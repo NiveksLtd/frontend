@@ -2,7 +2,7 @@ export const company = {
   name: "Niveks Technologies Ltd",
   tagline: "Innovative ICT Solutions",
   description:
-    "Delivering cutting-edge technology services that enable organizations to improve efficiency, enhance productivity, and drive digital transformation.",
+    "Niveks Technologies Ltd is an innovative ICT solutions provider delivering cutting-edge technology services that enable organizations to improve efficiency, enhance productivity and drive digital transformation.",
   phone: "+254 712 627 360",
   secondaryPhone: "+254 700 000 000",
   email: "info@nivekstechnologies.com",
@@ -16,6 +16,12 @@ export const company = {
     twitter: "https://twitter.com"
   }
 };
+
+export const companyOverview = [
+  "Niveks Technologies Ltd is an innovative ICT solutions provider delivering cutting-edge technology services that enable organizations to improve efficiency, enhance productivity and drive digital transformation. We specialize in software development, document management solutions, ICT infrastructure, digitization and integrated technology services tailored to the specific needs of each client.",
+  "Headquartered at College House, University Way in Nairobi, Kenya, Niveks Technologies serves both public and private sector organizations across the country. Our customer-centric approach, deep technical expertise, and unwavering commitment to excellence position us as a trusted and reliable technology partner. We work closely with our clients to understand their unique challenges and deliver solutions that create measurable value.",
+  "With a strong portfolio of successfully delivered projects, experienced management, and a passionate team of technology professionals, Niveks Technologies is well-positioned to support organizations at every stage of their digital transformation journey."
+];
 
 export const vision =
   "To be a leading technology provider recognized for innovative solutions and exceptional customer service across East Africa and beyond.";
@@ -122,7 +128,7 @@ export const services = [
     title: "CCTV & Security",
     iconId: "cctv",
     color: "#0077b6",
-    description: "Comprehensive physical security via smart surveillance systems and biometrically controlled access points for absolute facility protection.",
+    description: "Comprehensive physical security via smart surveillance systems, CCTV maintenance & repairs, and biometrically controlled access points.",
     linkLabel: "Security Portfolio →",
     targetPage: "#clients"
   },
@@ -151,9 +157,10 @@ export const team = [
     name: "Kevin Osallah",
     role: "Founder & Chief Executive Officer",
     description:
-      "Provides strategic leadership and overall direction for the company, driving growth, innovation, and client relationships.",
+      "A visionary entrepreneur and technology leader, Kevin founded Niveks Technologies Ltd with a mission to bridge the gap between complex technology and real business outcomes across East Africa. He provides strategic direction, drives client relationships, and leads the company's innovation agenda.",
     initials: "KO",
-    color: "#0077b6"
+    color: "#0077b6",
+    photo: "/kevin-osallah.jpg"
   },
   {
     name: "Eddie Chege",
@@ -169,35 +176,93 @@ export const team = [
     description:
       "Manages day-to-day operations, project delivery, quality assurance, and ensures operational efficiency across all service lines.",
     initials: "JN",
-    color: "#90e0ef"
+    color: "#0d6a8a"
+  }
+];
+
+export const actualProjects = [
+  {
+    id: 1,
+    client: "St. Peter's Senior School Ndumberi",
+    category: "CCTV & SECURITY",
+    title: "CCTV General Service and Repairs",
+    description: "Complete diagnostic servicing, maintenance, camera re-alignment, and repairs for facility-wide surveillance infrastructure.",
+    image: "https://images.unsplash.com/photo-1557597774-9d273605dfa9?w=600&q=80",
+    tag: "Security & CCTV",
+    sector: "Education",
+    iconId: "school"
+  },
+  {
+    id: 2,
+    client: "IKM Advocates",
+    category: "DIGITIZATION & ICT",
+    title: "Scanner Maintenance & ICT Equipment Supply",
+    description: "Routine high-speed scanner maintenance, optical calibration, and supply of enterprise ICT hardware and peripherals.",
+    image: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=600&q=80",
+    tag: "Legal ICT",
+    sector: "Legal Services",
+    iconId: "legal"
+  },
+  {
+    id: 3,
+    client: "Eldowas",
+    category: "EQUIPMENT SUPPLY",
+    title: "Supply of Safety Equipment",
+    description: "Procurement, quality inspection, and delivery of certified industrial safety and protective gear for field engineering units.",
+    image: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=600&q=80",
+    tag: "Safety Gear",
+    sector: "Public Utilities",
+    iconId: "engineering"
+  },
+  {
+    id: 4,
+    client: "Nia Fiber",
+    category: "IT SUPPORT",
+    title: "Printers & Hardware Support Services",
+    description: "End-to-end technical support, printer fleet maintenance, driver optimization, and operational hardware troubleshooting.",
+    image: "https://images.unsplash.com/photo-1612815150546-a6a382b670d8?w=600&q=80",
+    tag: "Printers Support",
+    sector: "Telecommunications",
+    iconId: "roads"
+  },
+  {
+    id: 5,
+    client: "Deltacraft Limited",
+    category: "INFRASTRUCTURE",
+    title: "Enterprise Network & System Maintenance",
+    description: "Ongoing network infrastructure maintenance, cabling audits, and server optimization for manufacturing operations.",
+    image: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=600&q=80",
+    tag: "Infrastructure",
+    sector: "Manufacturing",
+    iconId: "finance"
   }
 ];
 
 export const clients = [
+  { name: "St. Peter's Senior School Ndumberi", sector: "Education", iconId: "school" },
   { name: "IKM Advocates", sector: "Legal Services", iconId: "legal" },
-  { name: "Kenya Roads Board", sector: "Public Sector & Infrastructure", iconId: "roads" },
-  { name: "St. Peter's High School Ndumberi", sector: "Education & Academy", iconId: "school" },
-  { name: "Deltacraft Limited", sector: "Manufacturing & Engineering", iconId: "engineering" },
-  { name: "CIC Insurance", sector: "Financial Services & Insurance", iconId: "finance" }
+  { name: "Eldowas", sector: "Public Utilities", iconId: "engineering" },
+  { name: "Nia Fiber", sector: "Telecommunications", iconId: "roads" },
+  { name: "Deltacraft Limited", sector: "Manufacturing", iconId: "finance" }
 ];
 
 export const testimonials = [
   {
-    quote: "Niveks Technologies implemented our complete EDMS platform on time and within budget. Their digitization services cut our search times from hours to seconds.",
-    author: "Ronald Mwangi",
-    role: "ICT Manager",
+    quote: "Niveks Technologies executed our CCTV general servicing and maintenance flawlessly. Their team ensured 100% operational uptime across all camera channels.",
+    author: "Administration Team",
+    role: "St. Peter's Senior School Ndumberi",
     rating: 5
   },
   {
-    quote: "Their cybersecurity assessment and custom network infrastructure redesign provided our legal practice with high compliance security and excellent uptime.",
-    author: "Joyce Munene",
-    role: "Operations Director",
+    quote: "Reliable partner for scanner maintenance and supply of high-grade ICT equipment. Their response time and technical competence are top-notch.",
+    author: "IT Procurement",
+    role: "IKM Advocates",
     rating: 5
   },
   {
-    quote: "Outstanding software development capabilities. They built a custom portal tailored to our operational workflow that simplified client onboarding.",
-    author: "Bernard Koech",
-    role: "Chief Operating Officer",
+    quote: "Outstanding support for printer fleet maintenance and hardware troubleshooting. Niveks keeps our operational offices running smoothly.",
+    author: "Operations Desk",
+    role: "Nia Fiber",
     rating: 5
   }
 ];

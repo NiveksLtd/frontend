@@ -57,34 +57,84 @@ export default function Navbar({ currentPage, onNavigate }) {
   ];
 
   return (
-    <Box className="w-full">
+    <Box sx={{ width: "100%" }}>
       {/* Top Header Contact Bar */}
-      <Box className="bg-[#050a18] border-b border-white/10 text-xs py-2.5 text-white/70">
-        <Container maxWidth="lg" className="flex justify-between items-center">
-          <Box className="flex items-center gap-4 flex-wrap">
-            <Box className="flex items-center gap-1.5">
-              <PhoneIcon sx={{ fontSize: 14 }} className="text-[#00b4d8]" />
-              <span>Support: <a href={`tel:${company.phone}`} className="hover:text-[#00b4d8] font-medium transition-colors">{company.phone}</a></span>
+      <Box
+        sx={{
+          bgcolor: "#050a18",
+          borderBottom: "1px solid rgba(255, 255, 255, 0.1)",
+          fontSize: "0.75rem",
+          py: 1,
+          color: "rgba(255, 255, 255, 0.7)",
+        }}
+      >
+        <Container maxWidth="lg" sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+          <Box sx={{ display: "flex", alignItems: "center", gap: 2, flexWrap: "wrap" }}>
+            <Box sx={{ display: "flex", alignItems: "center", gap: 0.75 }}>
+              <PhoneIcon sx={{ fontSize: 14, color: "#00b4d8" }} />
+              <Typography variant="caption" sx={{ color: "rgba(255,255,255,0.7)" }}>
+                Support:{" "}
+                <Box
+                  component="a"
+                  href={`tel:${company.phone}`}
+                  sx={{ color: "inherit", textDecoration: "none", fontWeight: 600, "&:hover": { color: "#00b4d8" } }}
+                >
+                  {company.phone}
+                </Box>
+              </Typography>
             </Box>
-            <span className="text-white/20">|</span>
-            <Box className="flex items-center gap-1.5">
-              <EmailIcon sx={{ fontSize: 14 }} className="text-[#00b4d8]" />
-              <span>Email: <a href={`mailto:${company.email}`} className="hover:text-[#00b4d8] font-medium transition-colors">{company.email}</a></span>
+            <Typography variant="caption" sx={{ color: "rgba(255, 255, 255, 0.2)" }}>
+              |
+            </Typography>
+            <Box sx={{ display: "flex", alignItems: "center", gap: 0.75 }}>
+              <EmailIcon sx={{ fontSize: 14, color: "#00b4d8" }} />
+              <Typography variant="caption" sx={{ color: "rgba(255,255,255,0.7)" }}>
+                Email:{" "}
+                <Box
+                  component="a"
+                  href={`mailto:${company.email}`}
+                  sx={{ color: "inherit", textDecoration: "none", fontWeight: 600, "&:hover": { color: "#00b4d8" } }}
+                >
+                  {company.email}
+                </Box>
+              </Typography>
             </Box>
-            <span className="text-white/20 hidden md:inline">|</span>
-            <Box className="hidden md:flex items-center gap-1.5">
-              <AccessTimeIcon sx={{ fontSize: 14 }} className="text-[#00b4d8]" />
-              <span>Hours: {company.operatingHours}</span>
+            <Typography variant="caption" sx={{ color: "rgba(255, 255, 255, 0.2)", display: { xs: "none", md: "inline" } }}>
+              |
+            </Typography>
+            <Box sx={{ display: { xs: "none", md: "flex" }, alignItems: "center", gap: 0.75 }}>
+              <AccessTimeIcon sx={{ fontSize: 14, color: "#00b4d8" }} />
+              <Typography variant="caption" sx={{ color: "rgba(255,255,255,0.7)" }}>
+                Hours: {company.operatingHours}
+              </Typography>
             </Box>
           </Box>
-          <Box className="flex items-center gap-2">
-            <IconButton href={company.socials.facebook} target="_blank" size="small" className="text-white/60 hover:text-white hover:bg-[#0077b6] transition-all" aria-label="Facebook">
+          <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+            <IconButton
+              href={company.socials.facebook}
+              target="_blank"
+              size="small"
+              sx={{ color: "rgba(255,255,255,0.6)", "&:hover": { color: "#fff", bgcolor: "#0077b6" } }}
+              aria-label="Facebook"
+            >
               <FacebookIcon sx={{ fontSize: 16 }} />
             </IconButton>
-            <IconButton href={company.socials.linkedin} target="_blank" size="small" className="text-white/60 hover:text-white hover:bg-[#0077b6] transition-all" aria-label="LinkedIn">
+            <IconButton
+              href={company.socials.linkedin}
+              target="_blank"
+              size="small"
+              sx={{ color: "rgba(255,255,255,0.6)", "&:hover": { color: "#fff", bgcolor: "#0077b6" } }}
+              aria-label="LinkedIn"
+            >
               <LinkedInIcon sx={{ fontSize: 16 }} />
             </IconButton>
-            <IconButton href={company.socials.twitter} target="_blank" size="small" className="text-white/60 hover:text-white hover:bg-[#0077b6] transition-all" aria-label="Twitter">
+            <IconButton
+              href={company.socials.twitter}
+              target="_blank"
+              size="small"
+              sx={{ color: "rgba(255,255,255,0.6)", "&:hover": { color: "#fff", bgcolor: "#0077b6" } }}
+              aria-label="Twitter"
+            >
               <TwitterIcon sx={{ fontSize: 16 }} />
             </IconButton>
           </Box>
@@ -93,36 +143,38 @@ export default function Navbar({ currentPage, onNavigate }) {
 
       {/* Main AppBar Navigation */}
       <AppBar
-        position={scrolled ? "fixed" : "absolute"}
+        position={scrolled ? "fixed" : "relative"}
         elevation={scrolled ? 4 : 0}
         sx={{
           backgroundColor: scrolled ? "rgba(11, 19, 43, 0.98)" : "#0b132b",
           backdropFilter: scrolled ? "blur(10px)" : "none",
           borderBottom: scrolled ? "1px solid rgba(255, 255, 255, 0.05)" : "none",
-          top: scrolled ? 0 : "auto",
+          top: 0,
+          left: 0,
+          right: 0,
           transition: "all 0.3s ease",
+          py: 0.5,
+          zIndex: 1100,
         }}
-        className="w-full py-1 md:py-2"
       >
         <Container maxWidth="lg">
-          <Toolbar disableGutters className="flex justify-between items-center">
+          <Toolbar disableGutters sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             {/* Logo */}
             <Box
               component="a"
               href="#hero"
               onClick={(e) => handleNavClick(e, "#hero")}
-              className="flex items-center no-underline"
+              sx={{ display: "flex", alignItems: "center", textDecoration: "none" }}
             >
               <img
                 src={logoWhiteSvg}
                 alt="Niveks Technologies"
-                className="h-9 md:h-10 w-auto object-contain"
-                style={{ maxWidth: 190 }}
+                style={{ height: 38, width: "auto", maxWidth: 190, objectFit: "contain" }}
               />
             </Box>
 
             {/* Desktop Navigation Links */}
-            <Box className="hidden lg:flex items-center gap-1">
+            <Box sx={{ display: { xs: "none", lg: "flex" }, alignItems: "center", gap: 1 }}>
               {navLinks.map((link) => (
                 <Button
                   key={link.href}
@@ -146,12 +198,23 @@ export default function Navbar({ currentPage, onNavigate }) {
                   {link.label}
                 </Button>
               ))}
-              <Box className="ml-4">
+              <Box sx={{ ml: 2 }}>
                 <Button
                   variant="contained"
                   href="#contact"
                   onClick={(e) => handleNavClick(e, "#contact")}
-                  className="bg-[#0077b6] hover:bg-[#00b4d8] text-white font-bold px-6 py-3 rounded shadow-lg shadow-[#0077b6]/30 transition-all text-sm normal-case"
+                  sx={{
+                    backgroundColor: "#0077b6",
+                    "&:hover": { backgroundColor: "#00b4d8" },
+                    color: "#ffffff",
+                    fontWeight: 700,
+                    px: 3,
+                    py: 1.2,
+                    borderRadius: "6px",
+                    boxShadow: "0 4px 14px rgba(0,119,182,0.3)",
+                    fontSize: "0.85rem",
+                    textTransform: "none",
+                  }}
                 >
                   Get a Quote
                 </Button>
@@ -164,7 +227,7 @@ export default function Navbar({ currentPage, onNavigate }) {
               aria-label="open drawer"
               edge="start"
               onClick={handleDrawerToggle}
-              className="lg:hidden text-white"
+              sx={{ display: { xs: "flex", lg: "none" }, color: "#ffffff" }}
             >
               <MenuIcon />
             </IconButton>
@@ -187,14 +250,14 @@ export default function Navbar({ currentPage, onNavigate }) {
           },
         }}
       >
-        <List className="flex flex-col items-center gap-3">
+        <List sx={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 1 }}>
           {navLinks.map((link) => (
-            <ListItem key={link.href} disablePadding className="w-full text-center">
+            <ListItem key={link.href} disablePadding sx={{ width: "100%", textCenter: "center" }}>
               <ListItemButton
                 component="a"
                 href={link.href}
                 onClick={(e) => handleNavClick(e, link.href)}
-                className="w-full text-center py-2"
+                sx={{ width: "100%", justifyContent: "center", py: 1.5 }}
               >
                 <ListItemText
                   primary={link.label}
@@ -210,13 +273,22 @@ export default function Navbar({ currentPage, onNavigate }) {
               </ListItemButton>
             </ListItem>
           ))}
-          <Box className="w-full px-4 mt-2">
+          <Box sx={{ width: "100%", px: 2, mt: 2 }}>
             <Button
               fullWidth
               variant="contained"
               href="#contact"
               onClick={(e) => handleNavClick(e, "#contact")}
-              className="bg-[#0077b6] hover:bg-[#00b4d8] text-white font-bold py-3 rounded shadow-lg shadow-[#0077b6]/30 normal-case"
+              sx={{
+                backgroundColor: "#0077b6",
+                "&:hover": { backgroundColor: "#00b4d8" },
+                color: "#ffffff",
+                fontWeight: 700,
+                py: 1.5,
+                borderRadius: "6px",
+                boxShadow: "0 4px 14px rgba(0,119,182,0.3)",
+                textTransform: "none",
+              }}
             >
               Get a Quote
             </Button>

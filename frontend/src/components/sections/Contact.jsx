@@ -1,6 +1,6 @@
 import { useState } from "react";
 import {
-  Box, Container, Typography, Grid, Card, TextField, Button, MenuItem,
+  Box, Container, Typography, Card, TextField, Button, MenuItem,
 } from "@mui/material";
 import {
   Phone as PhoneIcon,
@@ -60,59 +60,115 @@ export default function Contact() {
 
   const fieldSx = {
     "& .MuiOutlinedInput-root": {
-      fontSize: "0.8rem",
-      borderRadius: "6px",
-      backgroundColor: "#fff",
+      fontSize: "0.85rem",
+      borderRadius: "8px",
+      backgroundColor: "#ffffff",
       "& fieldset": { borderColor: "#e2e8f0" },
       "&:hover fieldset": { borderColor: "#0077b6" },
       "&.Mui-focused fieldset": { borderColor: "#0077b6" },
     },
-    "& .MuiInputLabel-root": { fontSize: "0.8rem" },
+    "& .MuiInputLabel-root": { fontSize: "0.85rem" },
     "& .MuiInputLabel-root.Mui-focused": { color: "#0077b6" },
   };
 
   return (
-    <Box className="w-full bg-[#f8f9fa] text-[#0b132b] min-h-screen">
+    <Box sx={{ width: "100%", bgcolor: "#f8f9fa", color: "#0b132b", minHeight: "100vh" }}>
       {/* ═══ PAGE HEADER ═══ */}
-      <Box className="bg-white pt-14 pb-12 border-b border-slate-100">
-        <Container maxWidth="lg" className="px-4">
-          <span className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#0077b6]">
+      <Box sx={{ bgcolor: "#ffffff", pt: { xs: 8, md: 10 }, pb: { xs: 6, md: 8 }, borderBottom: "1px solid #f1f5f9" }}>
+        <Container maxWidth="lg">
+          <Typography
+            sx={{
+              fontSize: "0.65rem",
+              fontWeight: 800,
+              letterSpacing: "0.2em",
+              textTransform: "uppercase",
+              color: "#0077b6",
+              mb: 1,
+            }}
+          >
             GET IN TOUCH
-          </span>
+          </Typography>
           <Typography
             variant="h1"
-            className="text-3xl md:text-4xl font-extrabold text-[#0b132b] leading-tight mt-3 mb-3 max-w-xl"
-            sx={{ fontFamily: "'Poppins', sans-serif" }}
+            sx={{
+              fontFamily: "'Poppins', sans-serif",
+              fontSize: { xs: "1.75rem", md: "2.25rem" },
+              fontWeight: 800,
+              color: "#0b132b",
+              lineHeight: 1.2,
+              mb: 2,
+              maxWidth: 600,
+            }}
           >
             Let's Build Something Great Together
           </Typography>
-          <Typography variant="body2" className="text-sm text-slate-400 max-w-lg leading-relaxed">
+          <Typography variant="body2" sx={{ color: "#64748b", fontSize: "0.9rem", maxWidth: 540, lineHeight: 1.7 }}>
             Reach out to our consultants to discuss your project, request a proposal, or schedule a discovery call.
           </Typography>
         </Container>
       </Box>
 
-      {/* ═══ MAIN CONTENT ═══ */}
-      <Box className="py-12">
-        <Container maxWidth="lg" className="px-4">
-          <Grid container spacing={6}>
-            {/* Left: Contact details */}
-            <Grid item xs={12} md={4} className="flex flex-col gap-4">
+      {/* ═══ MAIN CONTENT (Side-by-side flex layout) ═══ */}
+      <Box sx={{ py: { xs: 6, md: 8 } }}>
+        <Container maxWidth="lg">
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: { xs: "column", md: "row" },
+              gap: 5,
+              alignItems: "flex-start",
+            }}
+          >
+            {/* Left: Contact details (35% width) */}
+            <Box sx={{ flex: { md: "0 0 35%" }, width: "100%", display: "flex", flexDirection: "column", gap: 2.5 }}>
               {contactDetails.map((detail, idx) => (
-                <Card key={idx} className="bg-white border border-slate-100 shadow-none p-5 flex gap-4 items-start rounded-xl hover:border-[#0077b6]/15 hover:shadow-sm transition-all">
-                  <Box className="w-9 h-9 bg-[#f0f8ff] rounded-md flex items-center justify-center shrink-0">
+                <Card
+                  key={idx}
+                  variant="outlined"
+                  sx={{
+                    bgcolor: "#ffffff",
+                    borderColor: "#f1f5f9",
+                    p: 3,
+                    display: "flex",
+                    gap: 2.5,
+                    alignItems: "flex-start",
+                    borderRadius: "12px",
+                    transition: "all 0.2s ease",
+                    "&:hover": { borderColor: "rgba(0, 119, 182, 0.2)", boxShadow: "0 6px 16px rgba(0, 119, 182, 0.05)" },
+                  }}
+                >
+                  <Box
+                    sx={{
+                      width: 40,
+                      height: 40,
+                      bgcolor: "#f0f8ff",
+                      borderRadius: "8px",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      flexShrink: 0,
+                    }}
+                  >
                     {detail.icon}
                   </Box>
                   <Box>
-                    <Typography variant="caption" className="font-extrabold text-slate-400 uppercase tracking-wider text-[9px] block mb-0.5">
+                    <Typography
+                      variant="caption"
+                      sx={{ fontWeight: 800, color: "#94a3b8", textTransform: "uppercase", letterSpacing: "0.08em", fontSize: "0.65rem", display: "block", mb: 0.5 }}
+                    >
                       {detail.label}
                     </Typography>
                     {detail.href ? (
-                      <a href={detail.href} className="text-[#0077b6] hover:text-[#00b4d8] text-xs font-semibold no-underline transition-colors">
+                      <Typography
+                        component="a"
+                        href={detail.href}
+                        variant="body2"
+                        sx={{ color: "#0077b6", fontWeight: 700, fontSize: "0.85rem", textDecoration: "none", "&:hover": { color: "#00b4d8" } }}
+                      >
                         {detail.value}
-                      </a>
+                      </Typography>
                     ) : (
-                      <Typography variant="body2" className="text-slate-600 text-xs leading-relaxed">
+                      <Typography variant="body2" sx={{ color: "#475569", fontSize: "0.85rem", lineHeight: 1.6 }}>
                         {detail.value}
                       </Typography>
                     )}
@@ -121,69 +177,94 @@ export default function Contact() {
               ))}
 
               {/* Map placeholder */}
-              <Card className="bg-[#0b132b] border border-slate-100 shadow-none rounded-xl overflow-hidden mt-2">
-                <Box className="h-44 relative">
-                  <img
+              <Card
+                variant="outlined"
+                sx={{
+                  bgcolor: "#0b132b",
+                  borderColor: "#f1f5f9",
+                  borderRadius: "12px",
+                  overflow: "hidden",
+                  mt: 1,
+                }}
+              >
+                <Box sx={{ height: 180, position: "relative" }}>
+                  <Box
+                    component="img"
                     src="https://images.unsplash.com/photo-1524661135-423995f22d0b?w=600&q=80"
                     alt="Nairobi office location"
-                    className="w-full h-full object-cover opacity-50"
+                    sx={{ width: "100%", height: "100%", objectFit: "cover", opacity: 0.5 }}
                   />
-                  <Box className="absolute inset-0 flex flex-col items-center justify-center gap-2">
+                  <Box
+                    sx={{
+                      position: "absolute",
+                      inset: 0,
+                      display: "flex",
+                      flexDirection: "column",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      gap: 1,
+                    }}
+                  >
                     <RoomIcon sx={{ fontSize: 32, color: "#0077b6" }} />
-                    <span className="text-white text-xs font-bold">College House, Nairobi</span>
+                    <Typography sx={{ color: "#ffffff", fontSize: "0.85rem", fontWeight: 700 }}>
+                      College House, Nairobi
+                    </Typography>
                   </Box>
                 </Box>
               </Card>
-            </Grid>
+            </Box>
 
-            {/* Right: Contact form */}
-            <Grid item xs={12} md={8}>
-              <Card className="bg-white border border-slate-100 shadow-none rounded-xl p-7 md:p-9">
+            {/* Right: Contact form (60% width) */}
+            <Box sx={{ flex: 1, width: "100%" }}>
+              <Card variant="outlined" sx={{ bgcolor: "#ffffff", borderColor: "#f1f5f9", borderRadius: "16px", p: { xs: 3.5, md: 5 } }}>
                 {submitted ? (
-                  <Box className="flex flex-col items-center justify-center py-12 gap-4 text-center">
-                    <Box className="w-16 h-16 bg-[#f0f8ff] rounded-full flex items-center justify-center">
-                      <SendIcon sx={{ fontSize: 28, color: "#0077b6" }} />
+                  <Box sx={{ display: "flex", flexDirection: "column", alignItems: "center", justify: "center", py: 8, gap: 2, textAlign: "center" }}>
+                    <Box sx={{ width: 64, height: 64, bgcolor: "#f0f8ff", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      <SendIcon sx={{ fontSize: 32, color: "#0077b6" }} />
                     </Box>
-                    <Typography variant="h5" className="font-extrabold text-[#0b132b] text-lg">
+                    <Typography variant="h5" sx={{ fontWeight: 800, color: "#0b132b", fontSize: "1.25rem" }}>
                       Message Sent!
                     </Typography>
-                    <Typography variant="body2" className="text-slate-500 text-xs max-w-xs leading-relaxed">
+                    <Typography variant="body2" sx={{ color: "#64748b", fontSize: "0.85rem", maxWidth: 360, lineHeight: 1.6 }}>
                       Thank you for reaching out. A member of our team will respond within 24 business hours.
                     </Typography>
                     <Button
                       variant="outlined"
                       onClick={() => setSubmitted(false)}
                       sx={{
-                        mt: 2, borderColor: "#0b132b", color: "#0b132b", fontWeight: 700,
-                        fontSize: "0.75rem", textTransform: "none",
-                        "&:hover": { backgroundColor: "#0b132b", color: "#fff" },
+                        mt: 2,
+                        borderColor: "#0b132b",
+                        color: "#0b132b",
+                        fontWeight: 700,
+                        fontSize: "0.8rem",
+                        textTransform: "none",
+                        px: 3,
+                        py: 1,
+                        borderRadius: "6px",
+                        "&:hover": { backgroundColor: "#0b132b", color: "#ffffff" },
                       }}
                     >
                       Send Another Message
                     </Button>
                   </Box>
                 ) : (
-                  <form className="flex flex-col gap-5" onSubmit={handleSubmit} id="contact-form">
-                    <Typography variant="h6" className="font-extrabold text-[#0b132b] text-base mb-1">
+                  <Box component="form" onSubmit={handleSubmit} id="contact-form" sx={{ display: "flex", flexDirection: "column", gap: 3 }}>
+                    <Typography variant="h6" sx={{ fontWeight: 800, color: "#0b132b", fontSize: "1.1rem" }}>
                       Send Us a Message
                     </Typography>
 
                     <TextField id="name" name="name" label="Full Name *" required fullWidth value={formData.name} onChange={handleChange} sx={fieldSx} />
 
-                    <Grid container spacing={3}>
-                      <Grid item xs={12} sm={6}>
-                        <TextField id="email" name="email" label="Email Address *" type="email" required fullWidth value={formData.email} onChange={handleChange} sx={fieldSx} />
-                      </Grid>
-                      <Grid item xs={12} sm={6}>
-                        <TextField id="phone" name="phone" label="Phone Number *" required fullWidth value={formData.phone} onChange={handleChange} sx={fieldSx} />
-                      </Grid>
-                    </Grid>
+                    <Box sx={{ display: "flex", flexDirection: { xs: "column", sm: "row" }, gap: 3 }}>
+                      <TextField id="email" name="email" label="Email Address *" type="email" required fullWidth value={formData.email} onChange={handleChange} sx={fieldSx} />
+                      <TextField id="phone" name="phone" label="Phone Number *" required fullWidth value={formData.phone} onChange={handleChange} sx={fieldSx} />
+                    </Box>
 
                     <TextField
                       id="subject" name="subject" label="Subject *" select fullWidth value={formData.subject} onChange={handleChange} sx={fieldSx}
                     >
                       {subjectOptions.map((opt) => (
-                        <MenuItem key={opt} value={opt} style={{ fontSize: "0.8rem" }}>{opt}</MenuItem>
+                        <MenuItem key={opt} value={opt} style={{ fontSize: "0.85rem" }}>{opt}</MenuItem>
                       ))}
                     </TextField>
 
@@ -197,20 +278,21 @@ export default function Contact() {
                         backgroundColor: "#0b132b",
                         "&:hover": { backgroundColor: "#0077b6" },
                         fontWeight: 700,
-                        fontSize: "0.75rem",
+                        fontSize: "0.85rem",
                         textTransform: "none",
                         py: 1.5,
-                        borderRadius: "6px",
+                        borderRadius: "8px",
                         boxShadow: "none",
+                        mt: 1,
                       }}
                     >
                       Submit Inquiry
                     </Button>
-                  </form>
+                  </Box>
                 )}
               </Card>
-            </Grid>
-          </Grid>
+            </Box>
+          </Box>
         </Container>
       </Box>
     </Box>

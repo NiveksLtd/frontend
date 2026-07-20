@@ -1,4 +1,6 @@
 import { useState, useEffect } from "react";
+import { Box, Fab, Zoom } from "@mui/material";
+import { WhatsApp as WhatsAppIcon } from "@mui/icons-material";
 import "./index.css";
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
@@ -6,7 +8,6 @@ import Hero from "./components/sections/Hero";
 import Overview from "./components/sections/Overview";
 import Services from "./components/sections/Services";
 import Approach from "./components/sections/Approach";
-import Team from "./components/sections/Team";
 import Clients from "./components/sections/Clients";
 import Contact from "./components/sections/Contact";
 
@@ -23,12 +24,7 @@ function App() {
       case "#hero":
         return <Hero onNavigate={setCurrentPage} />;
       case "#overview":
-        return (
-          <>
-            <Overview />
-            <Team />
-          </>
-        );
+        return <Overview />;
       case "#services":
         return <Services onNavigate={setCurrentPage} />;
       case "#approach":
@@ -43,15 +39,36 @@ function App() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-white">
+    <Box sx={{ display: "flex", flexDirection: "column", minHeight: "100vh", bgcolor: "#ffffff" }}>
       <Navbar currentPage={currentPage} onNavigate={setCurrentPage} />
-      <main className="flex-grow">
-        <div key={currentPage} className="page-view">
+      <Box component="main" sx={{ flexGrow: 1 }}>
+        <Box key={currentPage} className="page-view">
           {renderActiveView()}
-        </div>
-      </main>
+        </Box>
+      </Box>
       <Footer onNavigate={setCurrentPage} />
-    </div>
+
+      {/* Floating WhatsApp Quick Contact */}
+      <Zoom in={true}>
+        <Fab
+          aria-label="WhatsApp Support"
+          href="https://wa.me/254712627360?text=Hi%20Niveks%20Technologies,%20I%20would%20like%20to%20inquire%20about%20your%20services."
+          target="_blank"
+          sx={{
+            position: "fixed",
+            bottom: 24,
+            right: 24,
+            backgroundColor: "#25d366",
+            color: "#ffffff",
+            "&:hover": { backgroundColor: "#128c7e" },
+            zIndex: 2000,
+            boxShadow: "0 6px 20px rgba(37,211,102,0.4)",
+          }}
+        >
+          <WhatsAppIcon sx={{ fontSize: 30 }} />
+        </Fab>
+      </Zoom>
+    </Box>
   );
 }
 
