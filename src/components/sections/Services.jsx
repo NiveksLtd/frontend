@@ -28,7 +28,7 @@ export default function Services({ onNavigate }) {
   return (
     <Box sx={{ width: "100%", bgcolor: "#ffffff", color: "#0b132b" }}>
       {/* ═══ PAGE HEADER ═══ */}
-      <Box sx={{ pt: { xs: 8, md: 10 }, pb: { xs: 6, md: 8 }, borderBottom: "1px solid #f1f5f9" }}>
+      <Box sx={{ pt: { xs: 5, md: 6 }, pb: { xs: 4, md: 5 }, borderBottom: "1px solid #f1f5f9" }}>
         <Container maxWidth="lg">
           <Typography
             sx={{
@@ -63,7 +63,7 @@ export default function Services({ onNavigate }) {
       </Box>
 
       {/* ═══ 6-SERVICE CARDS GRID ═══ */}
-      <Box sx={{ py: { xs: 8, md: 10 } }}>
+      <Box sx={{ py: { xs: 5, md: 7 } }}>
         <Container maxWidth="lg">
           <Box
             sx={{
@@ -140,69 +140,75 @@ export default function Services({ onNavigate }) {
         </Container>
       </Box>
 
-      {/* ═══ DARK CTA BANNER (Side-by-side flex layout) ═══ */}
-      <Box sx={{ bgcolor: "#050a18", color: "#ffffff", py: 8, mt: 2 }}>
-        <Container maxWidth="lg">
-          <Box
-            sx={{
-              display: "flex",
-              flexDirection: { xs: "column", md: "row" },
-              alignItems: "center",
-              justifyContent: "space-between",
-              gap: 4,
-            }}
-          >
-            <Box sx={{ flex: { md: "0 0 60%" }, width: "100%", display: "flex", flexDirection: "column", gap: 1 }}>
-              <Typography variant="h4" sx={{ fontWeight: 800, fontSize: { xs: "1.25rem", md: "1.6rem" }, color: "#ffffff", lineHeight: 1.3, maxWidth: 520 }}>
-                Ready to transform your technical infrastructure?
-              </Typography>
-              <Typography variant="body2" sx={{ color: "rgba(255, 255, 255, 0.55)", fontSize: "0.85rem", lineHeight: 1.6, maxWidth: 460 }}>
-                Join hundreds of forward-thinking enterprises that trust Niveks Technologies for their mission-critical digital systems.
-              </Typography>
-            </Box>
-
-            <Box sx={{ flex: { md: "0 0 35%" }, width: "100%", display: "flex", gap: 2, flexWrap: "wrap", justifyContent: { xs: "flex-start", md: "flex-end" } }}>
-              <Button
-                variant="contained"
-                onClick={(e) => handleNav(e, "#contact")}
-                sx={{
-                  backgroundColor: "#0077b6",
-                  "&:hover": { backgroundColor: "#00b4d8" },
-                  color: "#ffffff",
-                  fontSize: "0.85rem",
-                  fontWeight: 700,
-                  px: 3,
-                  py: 1.2,
-                  borderRadius: "6px",
-                  boxShadow: "0 4px 14px rgba(0,119,182,0.3)",
-                  textTransform: "none",
-                  whiteSpace: "nowrap",
-                }}
-              >
-                Start Your Project
-              </Button>
-              <Button
-                variant="outlined"
-                onClick={(e) => handleNav(e, "#contact")}
-                sx={{
-                  borderColor: "rgba(255,255,255,0.2)",
-                  color: "#ffffff",
-                  fontWeight: 700,
-                  px: 2.5,
-                  py: 1.2,
-                  borderRadius: "6px",
-                  fontSize: "0.85rem",
-                  textTransform: "none",
-                  whiteSpace: "nowrap",
-                  "&:hover": { borderColor: "#ffffff", backgroundColor: "rgba(255,255,255,0.06)" },
-                }}
-              >
-                Download Brochure
-              </Button>
-            </Box>
+      {/* ═══ CTA BANNER CARD (Distinct gradient floating card) ═══ */}
+      <Container maxWidth="lg" sx={{ pb: { xs: 6, md: 8 } }}>
+        <Box
+          sx={{
+            background: "linear-gradient(135deg, #0a192f 0%, #003554 50%, #0077b6 100%)",
+            borderRadius: "16px",
+            p: { xs: 4, md: 5 },
+            boxShadow: "0 12px 32px rgba(0, 119, 182, 0.18)",
+            border: "1px solid rgba(255, 255, 255, 0.1)",
+            color: "#ffffff",
+            display: "flex",
+            flexDirection: { xs: "column", md: "row" },
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 4,
+          }}
+        >
+          <Box sx={{ flex: { md: "0 0 60%" }, width: "100%", display: "flex", flexDirection: "column", gap: 1 }}>
+            <Typography variant="h4" sx={{ fontWeight: 800, fontSize: { xs: "1.25rem", md: "1.6rem" }, color: "#ffffff", lineHeight: 1.3, maxWidth: 520 }}>
+              Ready to transform your technical infrastructure?
+            </Typography>
+            <Typography variant="body2" sx={{ color: "rgba(255, 255, 255, 0.75)", fontSize: "0.85rem", lineHeight: 1.6, maxWidth: 460 }}>
+              Join hundreds of forward-thinking enterprises that trust Niveks Technologies for their mission-critical digital systems.
+            </Typography>
           </Box>
-        </Container>
-      </Box>
+
+          <Box sx={{ flex: { md: "0 0 35%" }, width: "100%", display: "flex", gap: 2, flexWrap: "wrap", justifyContent: { xs: "flex-start", md: "flex-end" } }}>
+            <Button
+              variant="contained"
+              onClick={(e) => handleNav(e, "#contact")}
+              sx={{
+                backgroundColor: "#ffffff",
+                "&:hover": { backgroundColor: "#f0f8ff" },
+                color: "#0077b6",
+                fontSize: "0.85rem",
+                fontWeight: 700,
+                px: 3,
+                py: 1.2,
+                borderRadius: "6px",
+                boxShadow: "0 4px 14px rgba(0,0,0,0.15)",
+                textTransform: "none",
+                whiteSpace: "nowrap",
+              }}
+            >
+              Start Your Project
+            </Button>
+            <Button
+              variant="outlined"
+              component="a"
+              href="/niveks-company-profile.pdf"
+              download="Niveks-Technologies-Company-Profile.pdf"
+              sx={{
+                borderColor: "rgba(255,255,255,0.4)",
+                color: "#ffffff",
+                fontWeight: 700,
+                px: 2.5,
+                py: 1.2,
+                borderRadius: "6px",
+                fontSize: "0.85rem",
+                textTransform: "none",
+                whiteSpace: "nowrap",
+                "&:hover": { borderColor: "#ffffff", backgroundColor: "rgba(255,255,255,0.1)" },
+              }}
+            >
+              Download Brochure
+            </Button>
+          </Box>
+        </Box>
+      </Container>
     </Box>
   );
 }

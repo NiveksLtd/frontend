@@ -38,25 +38,22 @@ export default function Footer({ onNavigate }) {
         bgcolor: "#050a18",
         color: "rgba(255, 255, 255, 0.7)",
         borderTop: "2px solid #0077b6",
-        pt: 8,
+        pt: { xs: 4, md: 5 },
         mt: "auto",
       }}
     >
       <Container maxWidth="lg">
-        <Grid container spacing={5} sx={{ pb: 6 }}>
+        <Grid container spacing={3} sx={{ pb: 3 }}>
           {/* Brand/Summary Column */}
-          <Grid item xs={12} md={6} lg={4} sx={{ display: "flex", flexDirection: "column", gap: 2.5 }}>
+          <Grid item xs={12} md={6} lg={4} sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}>
             <Box sx={{ display: "flex", alignItems: "center" }}>
               <img
                 src={logoWhiteSvg}
                 alt="Niveks Technologies"
-                style={{ height: 36, width: "auto", maxWidth: 190, objectFit: "contain" }}
+                style={{ height: 32, width: "auto", maxWidth: 180, objectFit: "contain" }}
               />
             </Box>
-            <Typography variant="body2" sx={{ color: "rgba(255, 255, 255, 0.6)", fontSize: "0.875rem", lineHeight: 1.7 }}>
-              We are dedicated to delivering cutting-edge technology services that empower organizations to improve efficiency, enhance productivity, and drive digital transformation.
-            </Typography>
-            <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, mt: 1 }}>
+            <Box sx={{ display: "flex", alignItems: "center", gap: 1, mt: 0.5 }}>
               <IconButton
                 href={company.socials.facebook}
                 target="_blank"
@@ -69,7 +66,7 @@ export default function Footer({ onNavigate }) {
                 }}
                 aria-label="Facebook"
               >
-                <FacebookIcon sx={{ fontSize: 16 }} />
+                <FacebookIcon sx={{ fontSize: 15 }} />
               </IconButton>
               <IconButton
                 href={company.socials.linkedin}
@@ -83,7 +80,7 @@ export default function Footer({ onNavigate }) {
                 }}
                 aria-label="LinkedIn"
               >
-                <LinkedInIcon sx={{ fontSize: 16 }} />
+                <LinkedInIcon sx={{ fontSize: 15 }} />
               </IconButton>
               <IconButton
                 href={company.socials.twitter}
@@ -97,26 +94,27 @@ export default function Footer({ onNavigate }) {
                 }}
                 aria-label="Twitter"
               >
-                <TwitterIcon sx={{ fontSize: 16 }} />
+                <TwitterIcon sx={{ fontSize: 15 }} />
               </IconButton>
             </Box>
           </Grid>
 
           {/* Quick Links Column */}
-          <Grid item xs={12} sm={6} md={3} lg={2} sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
+          <Grid item xs={12} sm={6} md={3} lg={2} sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}>
             <Typography
-              variant="subtitle1"
+              variant="subtitle2"
               sx={{
                 color: "#ffffff",
                 fontWeight: 700,
+                fontSize: "0.9rem",
                 position: "relative",
-                pb: 1,
+                pb: 0.75,
                 "&::after": {
                   content: '""',
                   position: "absolute",
                   bottom: 0,
                   left: 0,
-                  width: 40,
+                  width: 32,
                   height: 2,
                   bgcolor: "#00b4d8",
                 },
@@ -124,7 +122,7 @@ export default function Footer({ onNavigate }) {
             >
               Quick Links
             </Typography>
-            <Box component="ul" sx={{ listStyle: "none", p: 0, m: 0, display: "flex", flexDirection: "column", gap: 1.25 }}>
+            <Box component="ul" sx={{ listStyle: "none", p: 0, m: 0, display: "flex", flexDirection: "column", gap: 0.75 }}>
               <Box component="li">
                 <Box component="a" href="#hero" onClick={(e) => handleLinkClick(e, "#hero")} sx={linkStyle}>
                   Home
@@ -159,20 +157,21 @@ export default function Footer({ onNavigate }) {
           </Grid>
 
           {/* Services Column */}
-          <Grid item xs={12} sm={6} md={3} lg={2} sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
+          <Grid item xs={12} sm={6} md={3} lg={2} sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}>
             <Typography
-              variant="subtitle1"
+              variant="subtitle2"
               sx={{
                 color: "#ffffff",
                 fontWeight: 700,
+                fontSize: "0.9rem",
                 position: "relative",
-                pb: 1,
+                pb: 0.75,
                 "&::after": {
                   content: '""',
                   position: "absolute",
                   bottom: 0,
                   left: 0,
-                  width: 40,
+                  width: 32,
                   height: 2,
                   bgcolor: "#00b4d8",
                 },
@@ -180,7 +179,7 @@ export default function Footer({ onNavigate }) {
             >
               Services
             </Typography>
-            <Box component="ul" sx={{ listStyle: "none", p: 0, m: 0, display: "flex", flexDirection: "column", gap: 1.25 }}>
+            <Box component="ul" sx={{ listStyle: "none", p: 0, m: 0, display: "flex", flexDirection: "column", gap: 0.75 }}>
               <Box component="li">
                 <Box component="a" href="#services" onClick={(e) => handleLinkClick(e, "#services")} sx={linkStyle}>
                   Software Dev
@@ -210,20 +209,21 @@ export default function Footer({ onNavigate }) {
           </Grid>
 
           {/* Contact Info Column */}
-          <Grid item xs={12} md={6} lg={4} sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
+          <Grid item xs={12} md={6} lg={4} sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}>
             <Typography
-              variant="subtitle1"
+              variant="subtitle2"
               sx={{
                 color: "#ffffff",
                 fontWeight: 700,
+                fontSize: "0.9rem",
                 position: "relative",
-                pb: 1,
+                pb: 0.75,
                 "&::after": {
                   content: '""',
                   position: "absolute",
                   bottom: 0,
                   left: 0,
-                  width: 40,
+                  width: 32,
                   height: 2,
                   bgcolor: "#00b4d8",
                 },
@@ -231,38 +231,38 @@ export default function Footer({ onNavigate }) {
             >
               Contact Info
             </Typography>
-            <Box component="ul" sx={{ listStyle: "none", p: 0, m: 0, display: "flex", flexDirection: "column", gap: 2 }}>
-              <Box component="li" sx={{ display: "flex", gap: 1.5, alignItems: "flex-start" }}>
-                <RoomIcon sx={{ fontSize: 18, color: "#00b4d8", mt: 0.5, flexShrink: 0 }} />
-                <Typography variant="body2" sx={{ color: "rgba(255, 255, 255, 0.6)", fontSize: "0.875rem" }}>
+            <Box component="ul" sx={{ listStyle: "none", p: 0, m: 0, display: "flex", flexDirection: "column", gap: 1.25 }}>
+              <Box component="li" sx={{ display: "flex", gap: 1.25, alignItems: "flex-start" }}>
+                <RoomIcon sx={{ fontSize: 16, color: "#00b4d8", mt: 0.3, flexShrink: 0 }} />
+                <Typography variant="body2" sx={{ color: "rgba(255, 255, 255, 0.6)", fontSize: "0.825rem" }}>
                   {company.address}
                 </Typography>
               </Box>
-              <Box component="li" sx={{ display: "flex", gap: 1.5, alignItems: "flex-start" }}>
-                <PhoneIcon sx={{ fontSize: 18, color: "#00b4d8", mt: 0.5, flexShrink: 0 }} />
+              <Box component="li" sx={{ display: "flex", gap: 1.25, alignItems: "flex-start" }}>
+                <PhoneIcon sx={{ fontSize: 16, color: "#00b4d8", mt: 0.3, flexShrink: 0 }} />
                 <Typography
                   component="a"
                   href={`tel:${company.phone}`}
                   variant="body2"
-                  sx={{ color: "rgba(255, 255, 255, 0.6)", fontSize: "0.875rem", textDecoration: "none", "&:hover": { color: "#00b4d8" } }}
+                  sx={{ color: "rgba(255, 255, 255, 0.6)", fontSize: "0.825rem", textDecoration: "none", "&:hover": { color: "#00b4d8" } }}
                 >
                   {company.phone}
                 </Typography>
               </Box>
-              <Box component="li" sx={{ display: "flex", gap: 1.5, alignItems: "flex-start" }}>
-                <EmailIcon sx={{ fontSize: 18, color: "#00b4d8", mt: 0.5, flexShrink: 0 }} />
+              <Box component="li" sx={{ display: "flex", gap: 1.25, alignItems: "flex-start" }}>
+                <EmailIcon sx={{ fontSize: 16, color: "#00b4d8", mt: 0.3, flexShrink: 0 }} />
                 <Typography
                   component="a"
                   href={`mailto:${company.email}`}
                   variant="body2"
-                  sx={{ color: "rgba(255, 255, 255, 0.6)", fontSize: "0.875rem", textDecoration: "none", "&:hover": { color: "#00b4d8" } }}
+                  sx={{ color: "rgba(255, 255, 255, 0.6)", fontSize: "0.825rem", textDecoration: "none", "&:hover": { color: "#00b4d8" } }}
                 >
                   {company.email}
                 </Typography>
               </Box>
-              <Box component="li" sx={{ display: "flex", gap: 1.5, alignItems: "flex-start" }}>
-                <AccessTimeIcon sx={{ fontSize: 18, color: "#00b4d8", mt: 0.5, flexShrink: 0 }} />
-                <Typography variant="body2" sx={{ color: "rgba(255, 255, 255, 0.6)", fontSize: "0.875rem" }}>
+              <Box component="li" sx={{ display: "flex", gap: 1.25, alignItems: "flex-start" }}>
+                <AccessTimeIcon sx={{ fontSize: 16, color: "#00b4d8", mt: 0.3, flexShrink: 0 }} />
+                <Typography variant="body2" sx={{ color: "rgba(255, 255, 255, 0.6)", fontSize: "0.825rem" }}>
                   {company.operatingHours}
                 </Typography>
               </Box>
@@ -272,12 +272,12 @@ export default function Footer({ onNavigate }) {
       </Container>
 
       {/* Bottom copyright segment */}
-      <Box sx={{ bgcolor: "#030610", py: 3, borderTop: "1px solid rgba(255, 255, 255, 0.05)", fontSize: "0.75rem" }}>
+      <Box sx={{ bgcolor: "#030610", py: 1.75, borderTop: "1px solid rgba(255, 255, 255, 0.05)", fontSize: "0.75rem" }}>
         <Container maxWidth="lg" sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 1 }}>
-          <Typography variant="caption" sx={{ color: "rgba(255, 255, 255, 0.4)" }}>
+          <Typography variant="caption" sx={{ color: "rgba(255, 255, 255, 0.4)", fontSize: "0.75rem" }}>
             © {currentYear} {company.name}. All rights reserved.
           </Typography>
-          <Typography variant="caption" sx={{ color: "rgba(255, 255, 255, 0.4)" }}>
+          <Typography variant="caption" sx={{ color: "rgba(255, 255, 255, 0.4)", fontSize: "0.75rem" }}>
             Headquartered in Nairobi, Kenya 🇰🇪
           </Typography>
         </Container>

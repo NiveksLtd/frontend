@@ -47,9 +47,9 @@ export default function Team() {
   return (
     <Box sx={{ width: "100%", bgcolor: "#ffffff", color: "#0b132b" }}>
       {/* ═══ TEAM HEADER ═══ */}
-      <Box sx={{ py: { xs: 8, md: 10 }, borderBottom: "1px solid #f1f5f9" }}>
+      <Box sx={{ py: { xs: 5, md: 7 }, borderBottom: "1px solid #f1f5f9" }}>
         <Container maxWidth="lg">
-          <Box sx={{ textAlign: "center", mb: 6 }}>
+          <Box sx={{ textAlign: "center", mb: 4 }}>
             <Typography
               sx={{
                 fontSize: "0.65rem",
@@ -184,7 +184,7 @@ export default function Team() {
       </Box>
 
       {/* ═══ CULTURE SECTION ═══ */}
-      <Box sx={{ bgcolor: "#050a18", color: "#ffffff", py: { xs: 8, md: 10 } }}>
+      <Box sx={{ bgcolor: "#050a18", color: "#ffffff", py: { xs: 5, md: 7 } }}>
         <Container maxWidth="lg">
           <Box
             sx={{

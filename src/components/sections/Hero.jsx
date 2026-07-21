@@ -38,7 +38,7 @@ export default function Hero({ onNavigate }) {
       {/* ═══ HERO SECTION (Side-by-side layout) ═══ */}
       <Box
         sx={{
-          py: { xs: 6, md: 10 },
+          py: { xs: 5, md: 7 },
           background: "linear-gradient(180deg, #f8f9fa 0%, #ffffff 100%)",
           borderBottom: "1px solid #f1f5f9",
         }}
@@ -217,9 +217,9 @@ export default function Hero({ onNavigate }) {
       </Box>
 
       {/* ═══ CORE SERVICES SECTION (NO Subtitle) ═══ */}
-      <Box sx={{ py: 10, bgcolor: "#ffffff" }}>
+      <Box sx={{ py: { xs: 5, md: 7 }, bgcolor: "#ffffff" }}>
         <Container maxWidth="lg">
-          <Box sx={{ textAlign: "center", mb: 6 }}>
+          <Box sx={{ textAlign: "center", mb: 4 }}>
             <Typography variant="h2" sx={{ fontSize: { xs: "1.5rem", md: "1.75rem" }, fontWeight: 800, color: "#0b132b" }}>
               Core Services
             </Typography>
@@ -293,9 +293,9 @@ export default function Hero({ onNavigate }) {
       </Box>
 
       {/* ═══ FEATURED PROJECTS SECTION ═══ */}
-      <Box sx={{ py: 10, bgcolor: "#f8f9fa", borderTop: "1px solid #f1f5f9" }}>
+      <Box sx={{ py: { xs: 5, md: 7 }, bgcolor: "#f8f9fa", borderTop: "1px solid #f1f5f9" }}>
         <Container maxWidth="lg">
-          <Box sx={{ display: "flex", flexDirection: { xs: "column", md: "row" }, alignItems: { md: "flex-end" }, justifyContent: "space-between", gap: 2, mb: 6 }}>
+          <Box sx={{ display: "flex", flexDirection: { xs: "column", md: "row" }, alignItems: { md: "flex-end" }, justifyContent: "space-between", gap: 2, mb: 4 }}>
             <Box>
               <Typography variant="h2" sx={{ fontSize: { xs: "1.5rem", md: "1.75rem" }, fontWeight: 800, color: "#0b132b", mb: 0.5 }}>
                 Featured Projects

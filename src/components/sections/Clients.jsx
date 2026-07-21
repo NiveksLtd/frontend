@@ -10,7 +10,7 @@ import {
 } from "@mui/icons-material";
 import { clients, testimonials, actualProjects } from "../../data/company";
 
-const filterTabs = ["All Projects", "CCTV & Security", "Digitization & ICT", "Equipment Supply", "IT Support"];
+const filterTabs = ["All Projects", "CCTV & Security", "Digitization & ICT", "Equipment Supply", "IT Support", "Infrastructure"];
 
 const clientIcons = {
   school: <SchoolIcon sx={{ fontSize: 28, color: "#0077b6" }} />,
@@ -25,17 +25,18 @@ export default function Clients({ onNavigate }) {
 
   const filteredProjects = actualProjects.filter((p) => {
     if (activeTab === "All Projects") return true;
-    if (activeTab === "CCTV & Security" && p.category.includes("CCTV")) return true;
-    if (activeTab === "Digitization & ICT" && p.category.includes("DIGITIZATION")) return true;
-    if (activeTab === "Equipment Supply" && p.category.includes("EQUIPMENT")) return true;
-    if (activeTab === "IT Support" && p.category.includes("IT SUPPORT")) return true;
-    return true;
+    if (activeTab === "CCTV & Security") return p.category.includes("CCTV");
+    if (activeTab === "Digitization & ICT") return p.category.includes("DIGITIZATION");
+    if (activeTab === "Equipment Supply") return p.category.includes("EQUIPMENT");
+    if (activeTab === "IT Support") return p.category.includes("IT SUPPORT");
+    if (activeTab === "Infrastructure") return p.category.includes("INFRASTRUCTURE");
+    return false;
   });
 
   return (
     <Box sx={{ width: "100%", bgcolor: "#ffffff", color: "#0b132b" }}>
       {/* ═══ PAGE HEADER ═══ */}
-      <Box sx={{ pt: { xs: 8, md: 10 }, pb: { xs: 6, md: 8 }, borderBottom: "1px solid #f1f5f9" }}>
+      <Box sx={{ pt: { xs: 5, md: 6 }, pb: { xs: 4, md: 5 }, borderBottom: "1px solid #f1f5f9" }}>
         <Container maxWidth="lg">
           <Typography
             sx={{
@@ -108,7 +109,7 @@ export default function Clients({ onNavigate }) {
       </Box>
 
       {/* ═══ PORTFOLIO PROJECTS GRID (Actual projects) ═══ */}
-      <Box sx={{ py: { xs: 6, md: 8 } }}>
+      <Box sx={{ py: { xs: 4, md: 6 } }}>
         <Container maxWidth="lg">
           <Box
             sx={{
@@ -189,9 +190,9 @@ export default function Clients({ onNavigate }) {
       </Box>
 
       {/* ═══ CLIENTS SERVED (5 Key Clients) ═══ */}
-      <Box sx={{ py: { xs: 6, md: 8 }, bgcolor: "#f8f9fa", borderTop: "1px solid #f1f5f9" }}>
+      <Box sx={{ py: { xs: 4, md: 5 }, bgcolor: "#f8f9fa", borderTop: "1px solid #f1f5f9" }}>
         <Container maxWidth="lg">
-          <Box sx={{ textAlign: "center", mb: 5 }}>
+          <Box sx={{ textAlign: "center", mb: 4 }}>
             <Typography variant="h3" sx={{ fontSize: { xs: "1.25rem", md: "1.5rem" }, fontWeight: 800, color: "#0b132b", mb: 0.75 }}>
               Key Clients Served
             </Typography>
@@ -241,7 +242,7 @@ export default function Clients({ onNavigate }) {
       </Box>
 
       {/* ═══ TESTIMONIALS ═══ */}
-      <Box sx={{ py: { xs: 6, md: 8 }, bgcolor: "#ffffff", borderTop: "1px solid #f1f5f9" }}>
+      <Box sx={{ py: { xs: 4, md: 6 }, bgcolor: "#ffffff", borderTop: "1px solid #f1f5f9" }}>
         <Container maxWidth="lg">
           <Box sx={{ textAlign: "center", mb: 6 }}>
             <Typography variant="h3" sx={{ fontSize: { xs: "1.25rem", md: "1.5rem" }, fontWeight: 800, color: "#0b132b" }}>

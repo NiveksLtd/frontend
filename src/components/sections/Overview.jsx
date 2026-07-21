@@ -3,8 +3,10 @@ import {
   Visibility as VisibilityIcon,
   RocketLaunch as RocketIcon,
   Lightbulb as LightbulbIcon,
-  TaskAlt as TaskAltIcon,
-  TrendingUp as TrendingUpIcon,
+  Shield as ShieldIcon,
+  Star as StarIcon,
+  Groups as GroupsIcon,
+  SupportAgent as SupportAgentIcon,
 } from "@mui/icons-material";
 import { mission, vision, coreValues, companyOverview, team } from "../../data/company";
 
@@ -30,16 +32,17 @@ const founderStats = [
 
 export default function Overview() {
   const iconMap = {
-    transparency: <VisibilityIcon sx={{ fontSize: 20, color: "#0077b6" }} />,
+    integrity: <ShieldIcon sx={{ fontSize: 20, color: "#0077b6" }} />,
     innovation: <LightbulbIcon sx={{ fontSize: 20, color: "#0077b6" }} />,
-    commitment: <TaskAltIcon sx={{ fontSize: 20, color: "#0077b6" }} />,
-    impact: <TrendingUpIcon sx={{ fontSize: 20, color: "#0077b6" }} />,
+    excellence: <StarIcon sx={{ fontSize: 20, color: "#0077b6" }} />,
+    collaboration: <GroupsIcon sx={{ fontSize: 20, color: "#0077b6" }} />,
+    customerFocus: <SupportAgentIcon sx={{ fontSize: 20, color: "#0077b6" }} />,
   };
 
   return (
     <Box sx={{ width: "100%", bgcolor: "#ffffff", color: "#0b132b" }}>
       {/* ═══ STORY & COMPANY OVERVIEW ═══ */}
-      <Box sx={{ py: { xs: 6, md: 10 }, borderBottom: "1px solid #f1f5f9" }}>
+      <Box sx={{ py: { xs: 5, md: 7 }, borderBottom: "1px solid #f1f5f9" }}>
         <Container maxWidth="lg">
           <Box
             sx={{
@@ -124,9 +127,9 @@ export default function Overview() {
       </Box>
 
       {/* ═══ FOUNDER SHOWCASE SECTION (Side-by-side photo & bio) ═══ */}
-      <Box sx={{ py: { xs: 8, md: 10 }, bgcolor: "#f8f9fa", borderBottom: "1px solid #f1f5f9" }}>
+      <Box sx={{ py: { xs: 5, md: 7 }, bgcolor: "#f8f9fa", borderBottom: "1px solid #f1f5f9" }}>
         <Container maxWidth="lg">
-          <Box sx={{ textAlign: "center", mb: 6 }}>
+          <Box sx={{ textAlign: "center", mb: 4 }}>
             <Typography
               sx={{
                 fontSize: "0.65rem",
@@ -302,9 +305,9 @@ export default function Overview() {
       </Box>
 
       {/* ═══ NORTH STAR: MISSION & VISION ═══ */}
-      <Box sx={{ py: { xs: 8, md: 10 }, bgcolor: "#ffffff", borderBottom: "1px solid #f1f5f9" }}>
+      <Box sx={{ py: { xs: 5, md: 7 }, bgcolor: "#ffffff", borderBottom: "1px solid #f1f5f9" }}>
         <Container maxWidth="lg">
-          <Box sx={{ textAlign: "center", mb: 6 }}>
+          <Box sx={{ textAlign: "center", mb: 4 }}>
             <Typography variant="h2" sx={{ fontSize: { xs: "1.5rem", md: "1.75rem" }, fontWeight: 800, color: "#0b132b" }}>
               Our North Star
             </Typography>
@@ -415,9 +418,9 @@ export default function Overview() {
       </Box>
 
       {/* ═══ CORE VALUES SECTION ═══ */}
-      <Box sx={{ py: { xs: 8, md: 10 }, bgcolor: "#f8f9fa", borderBottom: "1px solid #f1f5f9" }}>
+      <Box sx={{ py: { xs: 5, md: 7 }, bgcolor: "#f8f9fa", borderBottom: "1px solid #f1f5f9" }}>
         <Container maxWidth="lg">
-          <Box sx={{ textAlign: "center", mb: 6 }}>
+          <Box sx={{ textAlign: "center", mb: 4 }}>
             <Typography variant="h2" sx={{ fontSize: { xs: "1.5rem", md: "1.75rem" }, fontWeight: 800, color: "#0b132b", mb: 1 }}>
               Our Core Values
             </Typography>
@@ -429,8 +432,8 @@ export default function Overview() {
           <Box
             sx={{
               display: "grid",
-              gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)", md: "repeat(4, 1fr)" },
-              gap: 3,
+              gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)", md: "repeat(3, 1fr)", lg: "repeat(5, 1fr)" },
+              gap: 2.5,
             }}
           >
             {coreValues.map((val) => (

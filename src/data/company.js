@@ -31,24 +31,29 @@ export const mission =
 
 export const coreValues = [
   {
-    title: "Transparency",
-    description: "We build trust through open, honest communication and clarity in all our business transactions.",
-    iconId: "transparency"
+    title: "Integrity",
+    description: "We uphold the highest ethical standards in every engagement.",
+    iconId: "integrity"
   },
   {
     title: "Innovation",
-    description: "We embrace new ideas and emerging technologies to deliver better, more efficient outcomes.",
+    description: "We embrace new ideas and emerging technologies to deliver better outcomes.",
     iconId: "innovation"
   },
   {
-    title: "Commitment",
-    description: "We are dedicated to the success of our clients, staying with them through every project phase.",
-    iconId: "commitment"
+    title: "Excellence",
+    description: "We are committed to quality in everything we do.",
+    iconId: "excellence"
   },
   {
-    title: "Impact",
-    description: "We create measurable value, ensuring our technology drives real business growth and productivity.",
-    iconId: "impact"
+    title: "Collaboration",
+    description: "We build strong partnerships with clients and stakeholders.",
+    iconId: "collaboration"
+  },
+  {
+    title: "Customer Focus",
+    description: "We prioritize client satisfaction and long-term relationships.",
+    iconId: "customerFocus"
   }
 ];
 
@@ -162,22 +167,7 @@ export const team = [
     color: "#0077b6",
     photo: "/kevin-osallah.jpg"
   },
-  {
-    name: "Eddie Chege",
-    role: "Chief Technology Officer",
-    description:
-      "Oversees technology strategy, software development, system architecture, and the delivery of all technical solutions.",
-    initials: "EC",
-    color: "#00b4d8"
-  },
-  {
-    name: "John Njenga",
-    role: "Chief Operations Officer",
-    description:
-      "Manages day-to-day operations, project delivery, quality assurance, and ensures operational efficiency across all service lines.",
-    initials: "JN",
-    color: "#0d6a8a"
-  }
+
 ];
 
 export const actualProjects = [

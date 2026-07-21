@@ -74,7 +74,7 @@ export default function Contact() {
   return (
     <Box sx={{ width: "100%", bgcolor: "#f8f9fa", color: "#0b132b", minHeight: "100vh" }}>
       {/* ═══ PAGE HEADER ═══ */}
-      <Box sx={{ bgcolor: "#ffffff", pt: { xs: 8, md: 10 }, pb: { xs: 6, md: 8 }, borderBottom: "1px solid #f1f5f9" }}>
+      <Box sx={{ bgcolor: "#ffffff", pt: { xs: 5, md: 6 }, pb: { xs: 4, md: 5 }, borderBottom: "1px solid #f1f5f9" }}>
         <Container maxWidth="lg">
           <Typography
             sx={{
@@ -109,7 +109,7 @@ export default function Contact() {
       </Box>
 
       {/* ═══ MAIN CONTENT (Side-by-side flex layout) ═══ */}
-      <Box sx={{ py: { xs: 6, md: 8 } }}>
+      <Box sx={{ py: { xs: 4, md: 6 } }}>
         <Container maxWidth="lg">
           <Box
             sx={{
