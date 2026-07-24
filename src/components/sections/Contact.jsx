@@ -64,7 +64,13 @@ export default function Contact() {
     setLoading(true);
     setErrorMsg("");
 
-    const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || "a03c3b62-60d0-462f-ad88-cf189cb158c2";
+    const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
+
+    if (!accessKey) {
+      setErrorMsg("Contact form is currently unconfigured. Please contact us directly via email.");
+      setLoading(false);
+      return;
+    }
 
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
