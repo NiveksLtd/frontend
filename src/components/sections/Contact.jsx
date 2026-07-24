@@ -64,17 +64,7 @@ export default function Contact() {
     setLoading(true);
     setErrorMsg("");
 
-    const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
-
-    if (!accessKey) {
-      // If Web3Forms Access Key is not yet set in .env, simulate submission for testing
-      console.warn("VITE_WEB3FORMS_ACCESS_KEY is not configured in .env. Simulating submit.");
-      setTimeout(() => {
-        setSubmitted(true);
-        setLoading(false);
-      }, 800);
-      return;
-    }
+    const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || "a03c3b62-60d0-462f-ad88-cf189cb158c2";
 
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
