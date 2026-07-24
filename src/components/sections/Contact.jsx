@@ -1,6 +1,6 @@
 import { useState } from "react";
 import {
-  Box, Container, Typography, Card, TextField, Button, MenuItem,
+  Box, Container, Typography, Card, TextField, Button, MenuItem, Alert, CircularProgress
 } from "@mui/material";
 import {
   Phone as PhoneIcon,
@@ -54,9 +54,67 @@ export default function Contact() {
     message: "",
   });
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
 
   const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
-  const handleSubmit = (e) => { e.preventDefault(); setSubmitted(true); };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    setErrorMsg("");
+
+    const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
+
+    if (!accessKey) {
+      // If Web3Forms Access Key is not yet set in .env, simulate submission for testing
+      console.warn("VITE_WEB3FORMS_ACCESS_KEY is not configured in .env. Simulating submit.");
+      setTimeout(() => {
+        setSubmitted(true);
+        setLoading(false);
+      }, 800);
+      return;
+    }
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          subject: `[Website Inquiry] ${formData.subject}`,
+          message: formData.message,
+          from_name: formData.name,
+        }),
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        setSubmitted(true);
+        setFormData({
+          name: "",
+          email: "",
+          phone: "",
+          subject: "General Inquiry",
+          message: "",
+        });
+      } else {
+        setErrorMsg(result.message || "Failed to send your message. Please try again.");
+      }
+    } catch (err) {
+      console.error("Form submission error:", err);
+      setErrorMsg("A network error occurred. Please check your connection and try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const fieldSx = {
     "& .MuiOutlinedInput-root": {
@@ -270,10 +328,17 @@ export default function Contact() {
 
                     <TextField id="message" name="message" label="Your Message *" multiline rows={5} required fullWidth value={formData.message} onChange={handleChange} sx={fieldSx} />
 
+                    {errorMsg && (
+                      <Alert severity="error" onClose={() => setErrorMsg("")} sx={{ fontSize: "0.85rem", borderRadius: "8px" }}>
+                        {errorMsg}
+                      </Alert>
+                    )}
+
                     <Button
                       id="contact-submit"
                       type="submit"
                       variant="contained"
+                      disabled={loading}
                       sx={{
                         backgroundColor: "#0b132b",
                         "&:hover": { backgroundColor: "#0077b6" },
@@ -286,7 +351,7 @@ export default function Contact() {
                         mt: 1,
                       }}
                     >
-                      Submit Inquiry
+                      {loading ? <CircularProgress size={22} sx={{ color: "#ffffff" }} /> : "Submit Inquiry"}
                     </Button>
                   </Box>
                 )}
