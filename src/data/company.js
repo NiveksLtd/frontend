@@ -188,7 +188,7 @@ export const actualProjects = [
     category: "DIGITIZATION & ICT",
     title: "Scanner Maintenance & ICT Equipment Supply",
     description: "Routine high-speed scanner maintenance, optical calibration, and supply of enterprise ICT hardware and peripherals.",
-    image: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=600&q=80",
+    image: "/scanner-digitization.jpg",
     tag: "Legal ICT",
     sector: "Legal Services",
     iconId: "legal"
@@ -199,7 +199,7 @@ export const actualProjects = [
     category: "EQUIPMENT SUPPLY",
     title: "Supply of Safety Equipment",
     description: "Procurement, quality inspection, and delivery of certified industrial safety and protective gear for field engineering units.",
-    image: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=600&q=80",
+    image: "/safety-equipment.jpg",
     tag: "Safety Gear",
     sector: "Public Utilities",
     iconId: "engineering"
@@ -210,7 +210,7 @@ export const actualProjects = [
     category: "IT SUPPORT",
     title: "Printers & Hardware Support Services",
     description: "End-to-end technical support, printer fleet maintenance, driver optimization, and operational hardware troubleshooting.",
-    image: "https://images.unsplash.com/photo-1612815150546-a6a382b670d8?w=600&q=80",
+    image: "/printers-hardware.jpg",
     tag: "Printers Support",
     sector: "Telecommunications",
     iconId: "roads"

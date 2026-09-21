@@ -257,9 +257,10 @@ export default function Team() {
               >
                 <Box
                   component="img"
-                  src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80"
+                  src="/team-collaboration.jpg"
                   alt="Niveks Technologies team collaboration"
-                  sx={{ width: "100%", height: "100%", objectFit: "cover", opacity: 0.85 }}
+                  loading="lazy"
+                  sx={{ width: "100%", height: "100%", objectFit: "cover" }}
                 />
               </Box>
             </Box>

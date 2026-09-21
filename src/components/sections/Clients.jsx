@@ -137,11 +137,12 @@ export default function Clients({ onNavigate }) {
                 }}
               >
                 {/* Project image */}
-                <Box sx={{ height: 180, overflow: "hidden", position: "relative" }}>
+                <Box sx={{ height: 180, overflow: "hidden", position: "relative", bgcolor: "#e2e8f0" }}>
                   <Box
                     component="img"
                     src={project.image}
                     alt={project.title}
+                    loading="lazy"
                     sx={{
                       width: "100%",
                       height: "100%",
