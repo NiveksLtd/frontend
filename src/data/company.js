@@ -130,6 +130,15 @@ export const services = [
   },
   {
     id: 4,
+    title: "Physical Archiving Solutions",
+    iconId: "archive",
+    color: "#0077b6",
+    description: "Optimize your physical storage with our high-density Electronic Movable Shelves and Manual Bulk Filers, designed to maximize space and streamline record retrieval. Trusted by clients including KURA, NSSF, and KPA Pension.",
+    linkLabel: "View Portfolio →",
+    targetPage: "#clients"
+  },
+  {
+    id: 5,
     title: "CCTV & Security",
     iconId: "cctv",
     color: "#0077b6",
@@ -138,7 +147,7 @@ export const services = [
     targetPage: "#clients"
   },
   {
-    id: 5,
+    id: 6,
     title: "Cybersecurity",
     iconId: "cyber",
     color: "#00b4d8",
@@ -147,7 +156,7 @@ export const services = [
     targetPage: "#approach"
   },
   {
-    id: 6,
+    id: 7,
     title: "Professional Training",
     iconId: "training",
     color: "#74b9ff",
@@ -225,6 +234,17 @@ export const actualProjects = [
     tag: "Infrastructure",
     sector: "Manufacturing",
     iconId: "finance"
+  },
+  {
+    id: 6,
+    client: "KPA Pension",
+    category: "PHYSICAL ARCHIVING",
+    title: "Electronic Movable Shelves Installation",
+    description: "Design and installation of high-density smart electronic movable shelves for optimized record management and secure physical archiving.",
+    image: "/smart-shelves.jpg",
+    tag: "Archiving Solutions",
+    sector: "Financial Services",
+    iconId: "finance"
   }
 ];
 
@@ -233,7 +253,8 @@ export const clients = [
   { name: "IKM Advocates", sector: "Legal Services", iconId: "legal" },
   { name: "Eldowas", sector: "Public Utilities", iconId: "engineering" },
   { name: "Nia Fiber", sector: "Telecommunications", iconId: "roads" },
-  { name: "Deltacraft Limited", sector: "Manufacturing", iconId: "finance" }
+  { name: "Deltacraft Limited", sector: "Manufacturing", iconId: "finance" },
+  { name: "KPA Pension", sector: "Financial Services", iconId: "finance" }
 ];
 
 export const testimonials = [

@@ -1,8 +1,8 @@
 import { Box, Container, Typography, Button, Card } from "@mui/material";
 import {
   Terminal as TerminalIcon,
-  Security as SecurityIcon,
-  Hub as HubIcon,
+  FolderShared as FolderIcon,
+  Router as RouterIcon,
   ArrowForward as ArrowForwardIcon,
 } from "@mui/icons-material";
 import { actualProjects } from "../../data/company";
@@ -14,14 +14,14 @@ const coreServicesHighlight = [
     description: "Custom enterprise software, web apps, and mobile solutions tailored to your operational workflows.",
   },
   {
-    icon: <SecurityIcon sx={{ fontSize: 24, color: "#0077b6" }} />,
-    title: "Cybersecurity & Audit",
-    description: "Proactive threat detection, vulnerability assessments, and compliance auditing to safeguard your data.",
+    icon: <FolderIcon sx={{ fontSize: 24, color: "#0077b6" }} />,
+    title: "EDMS & Digitization",
+    description: "Transition to a paperless environment with our electronic document management systems and high-fidelity scanning services.",
   },
   {
-    icon: <HubIcon sx={{ fontSize: 24, color: "#0077b6" }} />,
-    title: "Cloud & Infrastructure",
-    description: "Scalable network architecture, server migration, and 24/7 managed IT services for reliability.",
+    icon: <RouterIcon sx={{ fontSize: 24, color: "#0077b6" }} />,
+    title: "ICT Infrastructure",
+    description: "Robust networking and server management solutions designed for high availability and scalability.",
   },
 ];
 

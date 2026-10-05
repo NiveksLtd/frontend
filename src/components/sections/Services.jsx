@@ -7,6 +7,7 @@ import {
   Shield as CyberIcon,
   School as TrainingIcon,
   ArrowForward as ArrowForwardIcon,
+  Inventory as ArchiveIcon,
 } from "@mui/icons-material";
 import { services } from "../../data/company";
 
@@ -18,6 +19,7 @@ export default function Services({ onNavigate }) {
     cctv: <CctvIcon sx={{ fontSize: 22, color: "#0077b6" }} />,
     cyber: <CyberIcon sx={{ fontSize: 22, color: "#0077b6" }} />,
     training: <TrainingIcon sx={{ fontSize: 22, color: "#0077b6" }} />,
+    archive: <ArchiveIcon sx={{ fontSize: 22, color: "#0077b6" }} />,
   };
 
   const handleNav = (e, target) => {
@@ -91,21 +93,36 @@ export default function Services({ onNavigate }) {
                   },
                 }}
               >
-                {/* Icon */}
-                <Box
-                  sx={{
-                    width: 44,
-                    height: 44,
-                    bgcolor: "#f0f8ff",
-                    borderRadius: "8px",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    mb: 2.5,
-                  }}
-                >
-                  {serviceIcons[svc.iconId]}
-                </Box>
+                {/* Image or Icon */}
+                {svc.image ? (
+                  <Box
+                    component="img"
+                    src={svc.image}
+                    alt={svc.title}
+                    sx={{
+                      width: "100%",
+                      height: 140,
+                      objectFit: "cover",
+                      borderRadius: "8px",
+                      mb: 2.5,
+                    }}
+                  />
+                ) : (
+                  <Box
+                    sx={{
+                      width: 44,
+                      height: 44,
+                      bgcolor: "#f0f8ff",
+                      borderRadius: "8px",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      mb: 2.5,
+                    }}
+                  >
+                    {serviceIcons[svc.iconId]}
+                  </Box>
+                )}
 
                 {/* Title */}
                 <Typography variant="h6" sx={{ fontWeight: 800, color: "#0b132b", fontSize: "1.05rem", mb: 1, lineHeight: 1.35 }}>
